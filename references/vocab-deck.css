@@ -1,0 +1,134 @@
+/* Vocabulary-deck components. APPENDED after base-styles.css and quiz-deck.css by
+ * scripts/make-vocab-deck.js. The house palette, typefaces and layout are
+ * inherited; only the exam-specific pieces are added here.
+ *
+ * THE LADDER: 18pt kicker, 24pt part of speech and glosses, 28pt context
+ * sentence, 64pt headword, 100pt clock (the existing .timer-readout, not
+ * restyled). 24 to 28 is 16.7%, the narrowest step the design check accepts.
+ */
+
+/* The hero image is the front page. It covers the whole slide and the title sits
+ * on it, so the slide reads as one banner rather than a picture with a caption
+ * underneath. `padding: 0` and the justify override are what let the picture
+ * reach every edge — quiz-deck.css pads the section and pins it to the top.
+ *
+ * NOTHING HERE MAY SET `position`. Reveal keeps every slide absolutely
+ * positioned in one row; a `position: relative` cover leaves the row and drags
+ * all the slides after it down the page, which shows up as blank screenshots and
+ * a kicker peeking in at the bottom edge. The dark scrim is therefore a second
+ * background layer on the section itself, written by the generator, not a child
+ * element. */
+.reveal .slides section.quiz-cover.vocab-cover {
+  padding: 0 !important;
+  justify-content: flex-end !important;
+  align-items: stretch;
+  background-size: cover;
+  background-position: center 38%;
+  background-repeat: no-repeat;
+}
+
+.reveal .vocab-cover .quiz-title-block {
+  flex: 0 0 auto;
+  padding: 0 48px 56px 48px;
+}
+
+.reveal .vocab-cover h1 {
+  color: #ffffff;
+  font-size: 64pt;
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* The question slide: headword, the sentence that carries it, four glosses, the
+ * clock pinned left. */
+.reveal .vocab-question-body {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* The headword: the one thing on the slide the class must read first. No part
+ * of speech is printed — the sentence shows how the word is used. */
+.reveal .vocab-headword {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 64pt;
+  line-height: 1.05;
+  color: var(--text-color);
+}
+
+/* The context sentence. It is the reading task, so it takes the step above the
+ * glosses; the bold target word is the only emphasis on the slide. */
+.reveal .vocab-sentence {
+  margin: 26px 0 0 0;
+  font-size: 28pt;
+  line-height: 1.35;
+  color: var(--text-color);
+}
+
+.reveal .vocab-sentence strong {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+
+/* Four glosses in a two-column grid, the same shape the grammar deck uses for
+ * its options, so the two papers look like the same instrument. */
+.reveal .vocab-glosses {
+  list-style: none;
+  margin: 30px 0 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 96px;
+  row-gap: 16px;
+}
+
+.reveal .vocab-glosses li {
+  margin: 0;
+  padding: 0;
+  font-size: 24pt;
+  line-height: 1.3;
+}
+
+.reveal .vocab-glosses li::before {
+  content: none;
+}
+
+.reveal .vocab-glosses .opt-letter {
+  display: inline-block;
+  width: 1.5em;
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+
+/* Ready and finished slides: the divider h1 plus a centred note. */
+.reveal .vocab-note {
+  margin: 14px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.4;
+  color: var(--muted-color);
+}
+
+/* The level chooser. */
+.reveal .vocab-toc {
+  display: flex;
+  gap: 120px;
+  margin-top: 48px;
+}
+
+.reveal .vocab-toc a {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 48pt;
+  color: var(--accent-text-color);
+  text-decoration: none;
+}
+
+.reveal .vocab-toc a:hover {
+  text-decoration: underline;
+}

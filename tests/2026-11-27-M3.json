@@ -1,0 +1,289 @@
+{
+  "test": "VOCABULARY TEST 1",
+  "entry_id": "2026-11-27-M3",
+  "level": "M3",
+  "date": "2026-11-27",
+  "academic_year": 2027,
+  "term": "Term 2",
+  "week": 1,
+  "focus": "Oxford 5000 bands B1, B2 and C1: health, work and the language of argument",
+  "bands": {
+    "B1": 5,
+    "B2": 3,
+    "C1": 2
+  },
+  "max_marks": 10,
+  "seconds": 15,
+  "items": [
+    {
+      "number": 1,
+      "word": "symptom",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "A high temperature and a sore throat are the first symptoms of flu.",
+      "answer": "B",
+      "key": "sign",
+      "options": [
+        {
+          "text": "cause",
+          "band": "A2"
+        },
+        {
+          "text": "sign",
+          "band": "A2"
+        },
+        {
+          "text": "result",
+          "band": "A1"
+        },
+        {
+          "text": "cost",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "word": "suitable",
+      "pos": "adjective",
+      "band": "B1",
+      "sentence": "The teacher checked the film's age rating and said it was suitable for children under twelve.",
+      "answer": "B",
+      "key": "right",
+      "options": [
+        {
+          "text": "funny",
+          "band": "A1"
+        },
+        {
+          "text": "right",
+          "band": "A1"
+        },
+        {
+          "text": "famous",
+          "band": "A1"
+        },
+        {
+          "text": "short",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "word": "pressure",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "The pressure inside the tyre was far too low for a long drive.",
+      "answer": "A",
+      "key": "force",
+      "options": [
+        {
+          "text": "force",
+          "band": "B1"
+        },
+        {
+          "text": "heat",
+          "band": "A2"
+        },
+        {
+          "text": "power",
+          "band": "A2"
+        },
+        {
+          "text": "weight",
+          "band": "A2"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "word": "staff",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "The staff at the hotel were friendly and spoke good English.",
+      "answer": "D",
+      "key": "workers",
+      "options": [
+        {
+          "text": "managers",
+          "band": "A2"
+        },
+        {
+          "text": "guests",
+          "band": "A2"
+        },
+        {
+          "text": "owners",
+          "band": "A2"
+        },
+        {
+          "text": "workers",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "word": "poverty",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "The charity works to reduce poverty in the north of the country.",
+      "answer": "D",
+      "key": "need",
+      "options": [
+        {
+          "text": "traffic",
+          "band": "A1"
+        },
+        {
+          "text": "disease",
+          "band": "A2"
+        },
+        {
+          "text": "crime",
+          "band": "A2"
+        },
+        {
+          "text": "need",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "word": "coincidence",
+      "pos": "noun",
+      "band": "B2",
+      "sentence": "The police decided that the two names on the list were a coincidence.",
+      "answer": "C",
+      "key": "chance",
+      "options": [
+        {
+          "text": "surprise",
+          "band": "A2"
+        },
+        {
+          "text": "accident",
+          "band": "A2"
+        },
+        {
+          "text": "chance",
+          "band": "A2"
+        },
+        {
+          "text": "mistake",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "word": "anxious",
+      "pos": "adjective",
+      "band": "B2",
+      "sentence": "She was anxious about the exam results and could not sleep.",
+      "answer": "A",
+      "key": "worried",
+      "options": [
+        {
+          "text": "worried",
+          "band": "A2"
+        },
+        {
+          "text": "excited",
+          "band": "A1"
+        },
+        {
+          "text": "angry",
+          "band": "A1"
+        },
+        {
+          "text": "upset",
+          "band": "B1"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "word": "genuine",
+      "pos": "adjective",
+      "band": "B2",
+      "sentence": "There is no doubt that the painting is genuine: three experts have examined it.",
+      "answer": "D",
+      "key": "real",
+      "options": [
+        {
+          "text": "expensive",
+          "band": "A1"
+        },
+        {
+          "text": "famous",
+          "band": "A1"
+        },
+        {
+          "text": "old",
+          "band": "A1"
+        },
+        {
+          "text": "real",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "word": "dilemma",
+      "pos": "noun",
+      "band": "C1",
+      "sentence": "The dilemma kept her awake for two nights.",
+      "answer": "C",
+      "key": "choice",
+      "options": [
+        {
+          "text": "mistake",
+          "band": "A1"
+        },
+        {
+          "text": "duty",
+          "band": "B1"
+        },
+        {
+          "text": "choice",
+          "band": "A2"
+        },
+        {
+          "text": "promise",
+          "band": "A2"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "word": "profound",
+      "pos": "adjective",
+      "band": "C1",
+      "sentence": "Her talk had a profound effect on the way we saw the problem.",
+      "answer": "A",
+      "key": "deep",
+      "options": [
+        {
+          "text": "deep",
+          "band": "A2"
+        },
+        {
+          "text": "useful",
+          "band": "A1"
+        },
+        {
+          "text": "sudden",
+          "band": "B1"
+        },
+        {
+          "text": "small",
+          "band": "A1"
+        }
+      ]
+    }
+  ]
+}

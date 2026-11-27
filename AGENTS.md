@@ -1,0 +1,186 @@
+# AGENTS.md — DSH VOCAB TESTS
+
+The weekly vocabulary entry ticket this Harness rebuilds natively. Ten
+questions, sat by M2 and M3 every week, each question one target word in a
+context sentence with four single-word meanings A–D. **The deck administers the
+paper; the only printed sheet records ten letters.**
+
+An item looks like this:
+
+```
+borborygmi
+
+The rich grass diet caused the cow to emit constant borborygmi.
+
+A  gas      B  noise
+C  compost  D  heat
+```
+
+The sentence has to place the word without defining it: all four meanings must
+be thinkable in that sentence, and only knowing the word settles which one is
+right. The part of speech is not printed — the sentence shows how the word is
+used.
+
+## Layout
+
+| Path | Holds |
+| --- | --- |
+| `tests/<date>-<level>.json` | One paper: ten items, the key letter, the bands, the focus |
+| `data/oxford-levels.json` | Every word's Oxford 5000 band, built from Oxford's own PDFs |
+| `tools/build-oxford-levels.py` | Builds that registry; the only place a band is decided |
+| `scripts/assign-letters.js` | Draws the ten answer letters and places each key |
+| `scripts/make-vocab-deck.js` | Builds the reveal.js deck from the two papers |
+| `scripts/make-answer-sheets.js` | Prints one booklet per class, two pages per student (A/B) |
+| `references/vocab-deck.css` | The exam components appended to the revealjs deck |
+| `assets/` | Cover band (hero image), Cambridge and ACT logos |
+| `SLIDES/VOCAB-<ddmmyy>/` | The built deck |
+| `PDF/` | The printed answer-sheet booklets |
+| `docs/adr/` | Decisions 0001–0002 |
+| `docs/proofread/` | What each independent proofread found, and what changed |
+
+## The weekly flow
+
+1. **Write the two papers** — `tests/<date>-M2.json`, `<date>-M3.json`. Ten items,
+   the band mix the level declares (M2: 8 B1 + 2 B2; M3: 5 B1 + 3 B2 + 2 C1), no
+   word tested on both papers. Each item names its correct gloss in `key`; it
+   never names a letter.
+2. **Proofread them, independently** — a separate reviewer that did not write
+   the items, working from a keyless copy of the paper, sits it blind and then
+   judges each item. Its answer must match the key; where it does not, the item
+   is ambiguous and the item changes, not the key. See ADR-0001.
+3. **Draw the letters** — `node scripts\assign-letters.js --m2 … --m3 …`. Ten
+   letters from a seeded bag, spread ≤ 1, no run of three, correct option moved
+   to its drawn letter. The paper is rewritten in place.
+4. **Build the deck** —
+   `node scripts\make-vocab-deck.js --m2 tests\<date>-M2.json --m3 tests\<date>-M3.json --image assets\vocab-hero.png`.
+   It validates both papers before writing: 10 items, the band mix, every word
+   and every gloss checked against the Oxford registry, the sentence really using
+   the word, no gloss printed inside its own sentence, one gloss per key, and
+   balanced letters. A failure writes nothing.
+5. **Print the answer sheets** — `node scripts\make-answer-sheets.js --test tests\<date>-M2.json`.
+   One booklet per class, two A4 pages per student (A, then B), names and ids
+   from `classlists`. Each booklet's page count is asserted against twice the
+   roster size.
+6. **Sit, scan, OCR, mark, publish** — not built yet.
+
+## The paper
+
+- **Ten items, one word each.** Numbers 1–10 run across both levels' papers
+  separately; M2 and M3 sit different papers in the same week.
+- **The context sentence uses the word and does not define it.** A sentence that
+  describes the meaning ("he was very shy and would not speak") tests reading,
+  not vocabulary. The four meanings must all survive the sentence grammatically
+  and plausibly; that is what makes the item a vocabulary question.
+- **The meanings are single words at B1 or below.** The only hard word on the
+  slide is the one being tested. The validator fails a gloss above B1.
+- **No gloss word may appear in the sentence.** The validator fails it if one
+  does; it is the commonest way an item leaks its own answer.
+- **The key is drawn, not authored.** `scripts/assign-letters.js` places each
+  correct gloss; a writer never writes "B".
+
+## The deck
+
+- **One word per slide.** Word at 64pt under the level kicker, the sentence at
+  28pt with the target in bold accent, four glosses in a two-column grid at 24pt,
+  and a **15-second** countdown that beeps for the last five and then advances.
+- **No part of speech is printed.** The sentence shows how the word is used; the
+  `pos` field stays in the paper JSON as metadata for the item writer only.
+- **The hero image is the front page.** It fills slide 1 and the title sits on
+  it over a dark scrim. The scrim is a second `background-image` layer written by
+  the generator — see the `position` entry under Gotchas.
+- **One deck holds both levels.** Slide 1 is the cover, slide 2 chooses M2 or M3,
+  then each level runs ready → Q1–10 → finished. 26 slides. No answers on
+  screen; the key is in the paper JSON.
+- The `<title>` is the deck's tab name, set to the paper's `test`
+  (`VOCABULARY TEST 1`). No date is printed on any slide.
+- The generator is a recipe over the `revealjs` skill: it copies the skill's
+  `vendor/`, appends `quiz-deck.css` then `vocab-deck.css` to `base-styles.css`,
+  and writes one `styles.css`.
+- `check-overflow.js` and `check-design.js` from the skill are the two gates:
+  no slide may overflow, and the size ladder is 18 / 24 / 28 / 48 / 64 / 100pt.
+
+## Publishing
+
+- **Source repository:** `https://github.com/elwrush/dsh-vocab-tests` (`main`).
+- **Slides repository:** the same repo's `gh-pages` branch.
+  `node scripts\publish-pages.js` copies each deck listed in `SLIDES/decks.json`
+  into the branch, rebuilds the landing page from that index, commits and pushes.
+- **The landing page indexes a deck as `VOCABULARY TEST <n> - <d Month yyyy>`,**
+  the label recorded in `SLIDES/decks.json`, not the folder name. A new week
+  appends one entry and re-runs the script.
+- The deck URL is `https://elwrush.github.io/dsh-vocab-tests/<FOLDER>/`.
+- **A push is not a live page.** After the first deploy, confirm Pages is enabled
+  for the branch (Settings → Pages → `gh-pages`); the script reports the live
+  state it can read.
+
+## The printed sheet
+
+- The **only** printed material: the current-affairs masthead, a **boxed**
+  CLASS / ID / NAME row, ten shaded-number rows, and the instruction *Write only
+  one letter — A, B, C or D — in each row. Do not write out words.*
+- **One booklet per class**, named `<CLASS>-VOCABULARY-TEST-<n>-ANSWER-SHEET.pdf`.
+- **Two pages per student, paired:** S1-A, S2-A, S1-B, S2-B, S3-A, S4-A, … The
+  booklet's page count is twice the roster, so a missing or duplicated student
+  fails the print instead of shipping.
+- A boxed **A** or **B** sits in the top-right corner of every page.
+
+## The band registry
+
+`data/oxford-levels.json` is built by `tools/build-oxford-levels.py` from two
+Oxford University Press PDFs in `_ref/`:
+
+| File | Sections used |
+| --- | --- |
+| `oxford3000-by-cefr.pdf` | A1, A2, B1, B2 |
+| `oxford5000-by-cefr.pdf` | B2, C1 (the additional 2000) |
+
+- **Lowest band wins** where a word is listed twice: a word met at A2 is not a
+  B1 target.
+- **`_ref/` is scratch and is not committed.** To rebuild the registry, download
+  the two PDFs from the Oxford Learner's Dictionaries word lists into `_ref/` and
+  run the builder.
+- The registry is also the gate the decks use: a word whose Oxford band
+  disagrees with the paper fails the build.
+
+## Gotchas, each of which cost a round
+
+- **A CSV mirror of the word lists is not the word list.** The first registry was
+  built from a widely used GitHub CSV of the Oxford 3000/5000 and it had no
+  `enough`, no `less` and no `proof`, so a legitimate A1 gloss failed the band
+  gate while the item looked fine. Oxford's PDFs are the authority.
+- **Oxford's PDFs mark a sense in brackets** — `kind (type) n.`, `light (not
+  heavy) adj.` — and write the part of speech with slashes and commas
+  (`less det./pron., adv.`). A parser that strips only a trailing `n.` quietly
+  drops every such word. The builder strips the bracket, then validates each
+  part-of-speech token, and reports per-section counts so a parsing loss is
+  visible.
+- **Plural glosses are not in the registry.** `signs` is not a headword; `sign`
+  is. Write the gloss in the singular even when the sentence's word is plural.
+- **Chrome caches `styles.css` between headless runs.** A CSS rebuild can
+  screenshot identically; pass a fresh `--user-data-dir` before believing it.
+- **Ghostscript needs forward slashes** in the path inside its `-c` string, and
+  `-dNOSAFER` to read a PDF at all.
+- **Chrome will not overwrite an existing PDF.** Delete the target first, then
+  print, and reject a file whose mtime predates the run.
+- **`decktape` writes screenshots into the directory it is given** and names them
+  by the requested index, not the reveal slide number.
+- **A `position` value on a slide section breaks the whole deck, silently.** A
+  full-bleed cover first used a `position: relative` section plus a scrim child.
+  Reveal keeps every slide absolutely positioned in one row; the cover left the
+  row and dragged every later slide about 835px down, so each screenshot came
+  back white — and `check-overflow` and `check-design` both passed, because the
+  boxes were the right size, just off-screen. The scrim is now a second
+  `background-image` layer on the section and the CSS sets no `position` at all.
+  **When screenshots come back blank, read a slide's `getBoundingClientRect()`
+  before touching the content.**
+
+## Status
+
+Built and verified 2026-11-27: two papers (M2, M3) to the band mix, each
+independently proofread blind twice with the findings applied, the 26-slide deck
+(15-second clock, no part of speech, full-bleed hero cover), four class
+answer-sheet booklets (M2-4A, M3-3A, M3-4A, M3-5A), and the Oxford band registry
+rebuilt from Oxford's PDFs. Deck published to `gh-pages` and indexed as
+`VOCABULARY TEST 1 - 27 November 2026`.
+
+Not built: the ten-row OCR recipe and the model-marking path into a database.

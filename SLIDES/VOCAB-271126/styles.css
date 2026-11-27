@@ -1,0 +1,1105 @@
+/* Base reveal.js styles
+ *
+ * Copy this file as styles.css for each new presentation.
+ * Customize the CSS variables (especially colors) for your theme.
+ *
+ * IMPORTANT: All font sizes use pt (points) for predictable sizing.
+ * Base text is intentionally small (16pt) to fit content-heavy slides.
+ * Use .text-lg, .text-xl, etc. classes when slides have less content.
+ */
+
+/* ===========================================
+   TYPEFACES - self-hosted, no network
+
+   Source Sans 3 (body) and Source Serif 4 (headings), Adobe, SIL OFL 1.1.
+   The files live in the deck's own `vendor/fonts/`, copied there by the
+   scaffold, and their licences travel beside them exactly as OFL 1.1 requires.
+
+   `url()` resolves against THIS FILE's location, which is the deck root once
+   the scaffold has copied it to styles.css — hence `vendor/fonts/…` and not
+   `../vendor/fonts/…`. Do not "fix" the path by opening this file in place.
+
+   font-display:block, not swap: a local file loads immediately, and `swap`
+   would let the fallback face paint into a screenshot or the exported PDF if
+   the timing were unlucky.
+   =========================================== */
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal; font-weight: 400; font-display: block;
+  src: url("vendor/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic; font-weight: 400; font-display: block;
+  src: url("vendor/fonts/source-sans-3-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal; font-weight: 600; font-display: block;
+  src: url("vendor/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
+/* Headings are pinned to weight 600 below, and only the 600 cut is shipped —
+   a 400 heading would be synthesised and would look wrong at 36pt. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal; font-weight: 600; font-display: block;
+  src: url("vendor/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+
+/* ===========================================
+   CSS VARIABLES - Customize these for each presentation
+   =========================================== */
+:root {
+  /* ===========================================
+     PALETTE - Material 3 tonal palettes, generated in HCT
+     (material-color-utilities 0.4.0 — see references/colour.md)
+
+     maroon  hue 16   ·   blue  hue 256   ·   neutral  hue 16, chroma 3
+     maroon and blue are exactly 240 degrees apart, so with gray on the neutral
+     axis this is a TRIADIC pair. The third vertex (hue 136) is unused.
+
+     The tones are ROLES, the way Material assigns them:
+       4-12   text and the darkest surfaces    90-96  tints (containers)
+       20-30  secondary text                    98-99  page background
+       40     a solid fill, with tone 100 on it
+
+     Every pairing below was measured. Do NOT use tone 50 for text: it measures
+     4.26:1, under AA. The measured table is in references/colour.md.
+     =========================================== */
+
+  /* ---- maroon — hue 16, chroma 44 ---- */
+  --maroon-10: #40010C;  --maroon-20: #5D161F;  --maroon-30: #7A2D34;
+  --maroon-40: #98444A;  --maroon-50: #B65B61;  --maroon-60: #D57479;
+  --maroon-70: #F58E93;  --maroon-80: #FFB3B5;  --maroon-90: #FFDADA;
+  --maroon-95: #FFEDEC;  --maroon-99: #FFFBFF;  --maroon-100: #FFFFFF;
+
+  /* ---- blue — hue 256, chroma 44 ---- */
+  --blue-10: #001C38;    --blue-20: #00325B;    --blue-30: #004880;
+  --blue-40: #24609D;    --blue-50: #427AB8;    --blue-60: #5E93D3;
+  --blue-70: #7AAEF0;    --blue-80: #A1C9FF;    --blue-90: #D3E4FF;
+  --blue-95: #EAF1FF;    --blue-99: #FDFCFF;    --blue-100: #FFFFFF;
+
+  /* ---- neutral — hue 16, chroma 3 (a near-neutral warm gray) ---- */
+  --neutral-4: #110D0D;  --neutral-6: #171212;  --neutral-10: #1F1A1A;
+  --neutral-12: #231E1E; --neutral-20: #352F2F; --neutral-30: #4C4545;
+  --neutral-90: #EBE0E0; --neutral-94: #F6EBEB; --neutral-95: #F9EEEE;
+  --neutral-96: #FCF1F0; --neutral-98: #FFF8F7; --neutral-99: #FFFBFF;
+
+  /* ---- neutral variant — hue 16, chroma 6 (borders, secondary text) ---- */
+  --neutral-variant-30: #504444;  --neutral-variant-50: #827474;
+  --neutral-variant-60: #9C8D8D;  --neutral-variant-80: #D3C3C2;
+  --neutral-variant-90: #F0DEDE;  --neutral-variant-95: #FFEDEC;
+
+  /* ---- status families ---- */
+  --negative-20: #690005;  --negative-30: #93000A;  --negative-40: #BA1A1A;  --negative-90: #FFDAD6;
+  --positive-20: #003920;  --positive-30: #005230;  --positive-40: #006D42;  --positive-90: #93F7BB;
+  --highlight-20: #402D00; --highlight-30: #5C4300; --highlight-40: #795900; --highlight-90: #FFDEA0;
+
+  /* ===========================================
+     SEMANTIC MAPPING - what the rest of this file uses
+
+     Measured against --background-color (#FFF8F7):
+       16.40:1  body text          8.89:1  muted text
+        6.44:1  white on the maroon fill (AA at ANY size, not large-text only)
+       13.34:1  body text on the maroon tint (the accessible chip)
+     =========================================== */
+  --background-color: var(--neutral-98);
+  --section-divider-bg: var(--neutral-98);
+
+  /* A card tint is a SCREEN treatment. Measured against --background-color,
+     every tone 90-96 fill lands at 1.06-1.24:1, which a projector loses first,
+     so on a projector separate a card with --card-border as well. Border
+     measures 1.62:1; tone 90 tint measures 1.23:1. Material's own surface
+     containers are tone 94-96 and assume a monitor at arm's length, not a
+     room — this is a deliberate departure. */
+  --surface-tint: var(--neutral-94);
+  --card-border: var(--neutral-variant-80);
+
+  /* Typography - ALWAYS use pt for font sizes */
+  --heading-font: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body-font: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --base-font-size: 32px;   /* Only px value - sets reveal.js base */
+  --text-size: 24pt;        /* Base body text - the ARL 24pt slide minimum */
+  --h1-size: 48pt;
+  --h2-size: 36pt;
+  --h3-size: 24pt;
+  --footnote-size: 18pt;    /* an attribution still has to be legible */
+
+  /* Colors — every ratio measured; see references/colour.md for the table */
+  --text-color: var(--neutral-10);      /* 16.40:1 on --background-color */
+  --muted-color: var(--neutral-variant-30); /* 8.89:1, comfortably AA */
+  --primary-color: var(--maroon-40);    /* a SOLID fill; tone 100 goes on it */
+  --on-primary-color: var(--maroon-100);
+  --accent-text-color: var(--maroon-30); /* 8.89:1 as text on the background */
+  --secondary-color: var(--blue-40);    /* the triadic partner, as a fill */
+  --on-secondary-color: var(--blue-100);
+  --info-text-color: var(--blue-30);    /* 8.94:1 as text */
+  --positive-color: var(--positive-40);
+  --negative-color: var(--negative-40);
+  --highlight-color: var(--highlight-40);
+  --outline: var(--neutral-variant-50);   /* 4.26:1 — a border or focus ring, NEVER text */
+  --line-color: var(--neutral-variant-80); /* decorative only: 1.62:1 */
+
+  /* Layout */
+  --slide-padding: 60px;
+  --slide-padding-top: 40px;
+  --content-gap: 30px;
+
+  /* Border radius for custom components */
+  --box-radius: 8px;           /* Set to 0 for sharp corners */
+}
+
+/* ===========================================
+   BASE STYLES - Override reveal.js defaults
+   =========================================== */
+
+.reveal {
+  font-family: var(--body-font);
+  font-size: var(--base-font-size);
+}
+
+/* Restore bold after reset.css strips it with font: inherit */
+.reveal strong,
+.reveal b {
+  font-weight: bold;
+}
+
+/* Apply background colors */
+.reveal-viewport {
+  background-color: var(--background-color);
+}
+
+/* Section divider background via data-state */
+.reveal-viewport.is-section-divider .slide-background.present {
+  background-color: var(--section-divider-bg) !important;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--text-color);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reveal h1 { font-size: var(--h1-size); }
+.reveal h2 { font-size: var(--h2-size); margin-bottom: 0; }
+.reveal h3 { font-size: var(--h3-size); }
+
+.reveal p,
+.reveal li,
+.reveal td,
+.reveal th,
+.reveal blockquote {
+  font-size: var(--text-size);
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+/* ===========================================
+   LISTS
+   =========================================== */
+
+.reveal ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 15px 0;
+}
+
+.reveal ul li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+}
+
+.reveal ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--text-color);
+  border-radius: 50%;
+}
+
+.reveal ul ul li::before {
+  background: var(--muted-color);
+  width: 6px;
+  height: 6px;
+}
+
+/* Prevent double-sizing for nested elements */
+.reveal blockquote p {
+  font-size: inherit;
+}
+
+/* ===========================================
+   SLIDE LAYOUT
+   =========================================== */
+
+.reveal .slides section {
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding) var(--slide-padding) !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Vertical stack wrapper - no padding, just pass through */
+.reveal .slides section.stack {
+  padding: 0 !important;
+}
+
+/* Content area - fills remaining space */
+.reveal .slides section > .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: var(--content-gap);
+  text-align: left;
+}
+
+/* Footnotes at bottom */
+.reveal .slides section > .footnote {
+  position: absolute;
+  bottom: 15px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  font-size: var(--footnote-size);
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   SECTION DIVIDERS - Centered title slides
+   =========================================== */
+
+.reveal .slides section.section-divider {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+
+/* TWO TIERS, NOT FIVE. A divider title is one of exactly two sizes: 44pt for
+   every statement and role title, and 56pt for the deck's cover, which is set
+   inline on that one slide. It used to be five sizes — 38, 40, 46, 52, 56 —
+   which is the classic CRAP failure: 46 and 52 are neither the same nor
+   clearly different, so the eye reads them as a mistake rather than a rank.
+   56 vs 44 is 27% apart, which reads as deliberate. */
+.reveal .slides section.section-divider h1 {
+  font-size: 44pt;
+  text-align: center;
+}
+
+.reveal .slides section.section-divider p {
+  font-size: 24pt;
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   TEXT SIZE UTILITIES
+
+   Base text is 24pt — the classroom floor (references/type-scale.md). Use these
+   to scale UP when a slide has less content.
+
+   Every step is at least ~17% from its neighbour, because a step the eye cannot
+   see is not a rank, it is noise: CRAP's contrast rule is that two things are
+   either the same or *really* different. An earlier ladder put 26pt next to a
+   24pt body and 20pt next to an 18pt label, and both pairs read as accidents
+   rather than as hierarchy.
+   =========================================== */
+
+.text-lg { font-size: 24pt !important; }   /* Body floor - same as base text */
+.text-xl { font-size: 30pt !important; }   /* Medium emphasis */
+.text-2xl { font-size: 36pt !important; }  /* Strong emphasis - a title's size */
+.text-3xl { font-size: 42pt !important; }  /* Very large */
+.text-4xl { font-size: 48pt !important; }  /* Maximum body text */
+
+/* Other text utilities */
+.text-muted { color: var(--muted-color) !important; }
+.text-accent { color: var(--accent-text-color) !important; }   /* 8.89:1, AA */
+.text-info { color: var(--info-text-color) !important; }       /* 8.94:1, AA */
+.text-positive { color: var(--positive-30) !important; }       /* 8.90:1, AA */
+.text-negative { color: var(--negative-30) !important; }       /* 8.92:1, AA */
+.text-center { text-align: center !important; }
+.text-uppercase { text-transform: uppercase; letter-spacing: 0.1em; }
+.font-light { font-weight: 300; }
+.font-bold { font-weight: 600; }
+
+/* ===========================================
+   CHIPS - a tinted label
+
+   A tone-90 tint behind tone-10 text, which measures 13.3:1 — legal at any
+   size. White on a tone-40 fill also passes here (6.4:1), but the tint
+   separator keeps a chip legible as a chip rather than a block.
+   =========================================== */
+
+.chip {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--box-radius);
+  background: var(--maroon-90);
+  color: var(--neutral-10);
+  font-size: 18pt;
+  font-weight: 600;
+}
+.chip-info { background: var(--blue-90); }
+.chip-positive { background: var(--positive-90); }
+.chip-negative { background: var(--negative-90); }
+.chip-highlight { background: var(--highlight-90); }
+
+/* ===========================================
+   LAYOUT COMPONENTS
+
+   Callout surfaces, stat cards and two small tokens. These are generic: they
+   name a visual role, not a subject, so they belong in the stylesheet every
+   deck is scaffolded with rather than being rewritten per deck.
+
+   Every surface carries --card-border. A tone-94 fill measures 1.11:1 against
+   --background-color and Material's own tone-96 container only 1.055:1, so a
+   panel without a border is invisible on a projector however good it looks on
+   a monitor. See references/colour.md.
+   =========================================== */
+
+/* A tinted, bordered surface. Use for any block that must read as a panel. */
+.panel {
+  background: var(--surface-tint);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  padding: 22px 26px;
+  box-sizing: border-box;
+}
+
+/* A surface for data, tinted blue so figures never compete with prose. */
+.panel-data {
+  background: var(--blue-95);
+  border-color: var(--blue-80);
+}
+
+/* An idea with a maroon edge, for a paraphrase or pull-quote block. */
+.beat {
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 5px solid var(--primary-color);
+  border-radius: var(--box-radius);
+  padding: 18px 24px;
+}
+
+/* A big single figure with its label beneath. */
+.stat {
+  text-align: center;
+}
+.stat-number {
+  display: block;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 54pt;
+  line-height: 1.0;
+  color: var(--text-color);
+}
+/* `.reveal` prefixed: see .timer-readout. On a <p>, `.reveal p` (0,1,1) beat the
+   bare `.stat-label` (0,1,0), so this label's size and colour were dead. */
+.reveal .stat-label {
+  margin: 6px 0 0 0;
+  font-size: 20pt;
+  color: var(--muted-color);
+}
+
+/* A card that names something and says what it is: icon, title, one line. */
+.role-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  padding: 20px 22px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.role-card h3 {
+  margin: 0 0 4px 0;
+  font-size: 26pt;
+}
+.role-card p {
+  margin: 0;
+  font-size: 20pt;
+  color: var(--muted-color);
+  line-height: 1.4;
+}
+.role-icon {
+  display: block;
+  font-size: 32pt;
+  color: var(--accent-text-color);
+  margin-bottom: 10px;
+}
+.role-icon-info { color: var(--info-text-color); }
+
+/* One step of a short process, laid out as a row across the slide. */
+.prep-move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 66px;
+  padding: 10px 8px;
+  border-radius: var(--box-radius);
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  text-align: center;
+}
+.prep-move p {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  color: var(--accent-text-color);
+  line-height: 1.2;
+}
+.prep-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 24pt;
+}
+
+/* A small token, for one word pulled out of a list: a transition, a keyword. */
+.word-token {
+  display: inline-block;
+  padding: 4px 12px;
+  margin: 0 8px 10px 0;
+  border-radius: var(--box-radius);
+  background: var(--blue-90);
+  border: 1px solid var(--blue-80);
+  color: var(--text-color);
+  font-size: 20pt;
+}
+
+/* One question given the weight of a heading, for the slide that poses the task.
+   `.reveal` prefixed for the reason set out at .timer-readout: on a <p>, a bare
+   class loses to `.reveal p` and its size, leading and colour never apply. */
+.reveal .big-question {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 40pt;
+  line-height: 1.22;
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* ===========================================
+   COUNTDOWN TIMER
+
+   Markup contract and behaviour live in `vendor/timer/timer.js`, documented in
+   `references/timers.md`. The script builds the readout and the buttons, so a
+   deck writes one empty element:
+
+     <div class="timer" data-timer-seconds="120"></div>
+
+   MODULAR, NOT A PILL. The container has no surface of its own: it is a column
+   of separate blocks with a 10px gap, so the readout is one panel and the two
+   buttons are two more. A single bordered box wrapping all three reads as one
+   object and shrinks the numerals to fit inside it; separate blocks let the
+   number be the size a classroom needs.
+
+   The digits are set at 100pt because this is read from the back of a room —
+   it is the largest text in any deck, larger than an h1. The readout is a
+   fixed-width centred box rather than shrink-to-fit: `min-width` exceeds the
+   widest string the clock can show (10:00), so the block cannot twitch as the
+   digits change. tabular-nums is a progressive enhancement on top of that, not
+   the fix — the vendored subset may not carry the `tnum` feature.
+   =========================================== */
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+/* THE SELECTOR MUST START WITH `.reveal`, AND THAT IS NOT COSMETIC.
+   `.reveal p { font-size: var(--text-size) }` has specificity (0,1,1), which
+   BEATS a bare single class (0,1,0). So a component rule written as
+   `.timer-readout { font-size: 100pt }` is silently overridden and the digits
+   render at body size — 16pt — however emphatic the declaration looks. That
+   bug shipped once: the readout was believed to be 64pt and was actually 16pt.
+   Any component rule that sets font-size, line-height or colour ON A <p> needs
+   the `.reveal` prefix. `.role-card p` gets away with two classes for the same
+   reason. */
+.reveal .timer-readout {
+  margin: 0;
+  padding: 16px 26px;
+  box-sizing: border-box;
+  min-width: 3em;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 100pt;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-tint);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  color: var(--text-color);
+}
+
+/* Running takes the accent, the final ticks and the zero take the negative
+   colour — and each carries the number too, so state is never colour alone. */
+.timer[data-timer-state="running"] .timer-readout {
+  color: var(--accent-text-color);
+  border-color: var(--accent-text-color);
+}
+.timer[data-timer-urgent="true"] .timer-readout {
+  color: var(--negative-30);
+  border-color: var(--negative-30);
+}
+.timer[data-timer-state="finished"] .timer-readout {
+  color: var(--negative-30);
+  border-color: var(--negative-30);
+}
+
+/* Two equal tiles, so the controls are modules too rather than a button bar. */
+.timer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+.timer-btn {
+  font-family: var(--body-font);
+  font-size: 24pt;
+  font-weight: 600;
+  padding: 14px 12px;
+  border-radius: var(--box-radius);
+  border: 1px solid var(--card-border);
+  background: var(--background-color);
+  color: var(--text-color);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.timer-btn-primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--on-primary-color);
+}
+
+.timer-btn:focus-visible {
+  outline: 3px solid var(--outline);
+  outline-offset: 2px;
+}
+
+/* ===========================================
+   TRANSCRIPT
+
+   One turn per paragraph, the speaker's name inline at the head of it. Used for
+   the model dialogs a class hears before it reads.
+
+   THE NAME IS INLINE, NOT ON ITS OWN LINE, AND THAT IS A SIZE DECISION. On its
+   own line the name costs a full line per turn — four of them on a four-turn
+   dialog — which is what let this text reach the 24pt body floor and still fit
+   on one slide. Inline it costs nothing and reads the way a printed transcript
+   does.
+
+   IT SITS AT THE FLOOR, NOT BELOW IT. An earlier revision set 22pt here as a
+   recorded exception; that is gone, because 22 and 24 are 8% apart and CRAP's
+   contrast rule says two sizes that close read as an accident rather than a
+   rank. The room to reach 24pt came from layout, not from cutting anything: the
+   inline names above, dropping the .content bottom padding these slides do not
+   need, and the per-dialog prompt moving to the role instruction slide — where a
+   class reads it *before* it listens, which is better teaching anyway.
+   =========================================== */
+
+.transcript .turn {
+  margin: 0 0 12px 0;
+  font-size: 24pt;
+  line-height: 1.3;
+}
+
+.transcript .turn:last-child {
+  margin-bottom: 0;
+}
+
+.transcript .turn .turn-who {
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--info-text-color);
+  margin-right: 10px;
+}
+
+/* Slide content must clear the footnote, which is absolutely positioned. */
+.reveal .slides section > .content {
+  padding-bottom: 40px;
+}
+
+/* ===========================================
+   BLOCKQUOTES
+   =========================================== */
+
+.reveal blockquote {
+  border-left: 4px solid var(--primary-color);
+  padding-left: 20px;
+  margin: 20px 0;
+  font-style: italic;
+  background: none;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   OPTIONAL: TITLE WITH UNDERLINE
+
+   Add this to presentations where you want
+   a line under the slide title.
+   =========================================== */
+
+/*
+.reveal .slides section > h1,
+.reveal .slides section > h2 {
+  flex-shrink: 0;
+  margin: 0;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--line-color);
+}
+*/
+
+/* ===========================================
+   OPTIONAL: DECORATIVE ELEMENTS
+   =========================================== */
+
+/* Top decorative line on all slides */
+/*
+.reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-color);
+}
+*/
+
+/* Bottom decorative line */
+/*
+.reveal .slides section::after {
+  content: '';
+  position: absolute;
+  bottom: 40px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  height: 2px;
+  background: var(--line-color);
+}
+*/
+
+/* ===========================================
+   CLASSROOM IMPERATIVE
+
+   A cue that tells the class to act, set apart
+   from the body text around it: maroon and BOLD,
+   on its own line, insetted behind a maroon rule
+   that hugs the text.
+
+   BOLD IS 600, NOT 700. Only 400 and 600 normal
+   are vendored (plus a 400 italic), so 600 is the
+   heaviest real cut the deck owns — and it is the
+   same cut `.reveal strong` ends up using, because
+   CSS resolves a requested 700 down to the nearest
+   declared weight. Measured 2026-10-06: at 64px
+   the string "Write at least 70 words" advances
+   619.33px at 600, at 700 AND at 800, i.e. all
+   three render the one 600 face with no synthesised
+   bold. Declaring 600 is therefore not a workaround
+   — it states which face is meant rather than
+   leaning on fallback.
+
+   The consequence is deliberate: a <strong> inside
+   a cue no longer reads as heavier, because the
+   whole cue is already at the deck's one bold
+   weight.
+
+   font-style is pinned to normal so a cue that
+   ever lands in an italic context is not slanted.
+
+   The second selector exists to outrank
+   .reveal .slides section.section-divider p
+   (0,3,2), which would otherwise win the colour
+   on a divider slide.
+   =========================================== */
+
+.reveal .imperative,
+.reveal .slides section.section-divider p.imperative {
+  display: inline-block;
+  /* width, not display, is what makes the rule hug the text: a grid or flex item
+     has its inline-block blockified, so display alone left the rule spanning the
+     whole slide. fit-content holds in both cases. */
+  width: fit-content;
+  font-family: var(--body-font);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-text-color);
+  border-left: 4px solid var(--primary-color);
+  padding: 2px 0 2px 18px;
+  margin: 0.7em 0 0 0;
+}
+
+/* On a centred divider the cue's box is centred with it, so the rule hugs the
+   text instead of hanging off the left of a centred line. */
+.reveal .slides section.section-divider p.imperative {
+  margin: 0.7em auto 0 auto;
+}
+
+/* Quiz deck components.
+ *
+ * APPENDED to `base-styles.css` by `scripts/make-quiz-deck.js`, which writes the
+ * result as the deck's `styles.css`. `base-styles.css` itself is never edited by
+ * this recipe: a quiz deck reuses the house palette, the house typefaces, the
+ * house layout and the existing `.timer-readout`, and adds only what the quiz
+ * slides need.
+ *
+ * THE TYPE LADDER IS FIVE SIZES, AND EVERY STEP IS AT LEAST 16.7% APART:
+ *
+ *   18pt  a label — the question kicker, the board's column heads, "Class"
+ *   24pt  body — the paragraph on slide 2, a name on the board, a muted aside
+ *   48pt  the one statement — the cover title, "You will have 30 seconds…",
+ *         "All done."
+ *   56pt  the question — the largest thing in the deck the class reads
+ *   100pt the clock, which is the existing `.timer-readout` and is not restyled
+ *
+ * 44pt is deliberately absent. `base-styles.css` sets `.section-divider h1` to
+ * 44pt, which is 8.3% from the 48pt the cover uses — a near-pair, and exactly
+ * the kind of almost-but-not-quite rank the design check fails a deck for. The
+ * divider rule is therefore overridden below so the deck never paints 44pt.
+ *
+ * `.reveal` PREFIXES ARE LOAD-BEARING. `.reveal p`, `.reveal td` and
+ * `.reveal h1` are (0,1,1) and beat a bare class (0,1,0), so a component rule
+ * that sets size, colour or leading on a `<p>` or `<td>` needs the prefix or it
+ * is silently ignored — see the note at `.timer-readout` in base-styles.css.
+ */
+
+/* ===========================================
+   COVER — the title image as a band, the title beneath it
+
+   The band is full-bleed and keeps its own aspect ratio, so the picture is
+   never cropped and never stretched. `padding: 0` is what lets it reach the
+   edges: the base rule pads every section and is `!important`.
+   =========================================== */
+
+.reveal .slides section.quiz-cover {
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  text-align: center;
+}
+
+.quiz-cover .quiz-band {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.quiz-cover .quiz-title-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 12px var(--slide-padding) 16px;
+  box-sizing: border-box;
+}
+
+.reveal .quiz-cover h1 {
+  margin: 0;
+  font-size: 48pt;
+  line-height: 1.15;
+}
+
+/* The motto, in the serif italic — a line of Latin is a quotation, not a
+   heading, so it takes the muted colour and no weight. */
+.reveal .quiz-cover p.quiz-slogan {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 24pt;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   DIVIDERS — the statement size, never 44pt
+   =========================================== */
+
+.reveal .slides section.section-divider h1 {
+  font-size: 48pt;
+  text-align: center;
+}
+
+/* ===========================================
+   QUESTION SLIDE — kicker, question, clock
+
+   Reading order top to bottom: which question this is, the question itself,
+   how long is left. All three share the section's left edge, so the slide has
+   one alignment rather than three.
+   =========================================== */
+
+.reveal .quiz-kicker {
+  margin: 0 0 14px 0;
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+
+/* The question is centred in whatever height is left, so a short question sits
+   in the middle of the slide rather than stranded at the top. */
+.quiz-question-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.reveal .quiz-question {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 56pt;
+  line-height: 1.15;
+  color: var(--text-color);
+}
+
+/* The clock hugs the left edge instead of stretching across the slide: the
+   readout is a fixed-width module (see base-styles.css), and a full-width
+   empty box beside it would read as a panel with nothing in it. */
+.quiz-countdown {
+  align-self: flex-start;
+}
+
+/* ===========================================
+   BOARD — two tables, names only, no scores
+
+   The rank digits and class codes are 18pt labels; the names are 24pt, which
+   is what the class is actually reading. A rule between rows separates them at
+   the 1.62:1 --line-color, which is decorative only and is not carrying text.
+   =========================================== */
+
+.quiz-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  /* stretch, not start: two panels whose borders end at different heights read
+     as a mistake, and an empty category must not look like a discarded one. */
+  align-items: stretch;
+}
+
+.reveal .quiz-board .quiz-panel-label {
+  margin: 0 0 14px 0;
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+
+.quiz-board table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quiz-board tr {
+  border-bottom: 1px solid var(--line-color);
+}
+
+.quiz-board tr:last-child {
+  border-bottom: 0;
+}
+
+.reveal .quiz-board td {
+  padding: 7px 0;
+  vertical-align: baseline;
+}
+
+.reveal .quiz-board td.quiz-rank {
+  width: 44px;
+  font-size: 18pt;
+  color: var(--muted-color);
+  text-align: left;
+}
+
+.reveal .quiz-board td.quiz-who {
+  font-size: 24pt;
+  font-weight: 600;
+}
+
+.reveal .quiz-board td.quiz-class {
+  width: 96px;
+  font-size: 18pt;
+  color: var(--muted-color);
+  text-align: right;
+}
+
+/* One row that says why there is no ranking yet, in the body colour rather
+   than as an error: the category is empty, not broken. */
+.reveal .quiz-board td.quiz-empty {
+  font-size: 24pt;
+  color: var(--muted-color);
+  padding: 10px 0;
+}
+
+/* Vocabulary-deck components. APPENDED after base-styles.css and quiz-deck.css by
+ * scripts/make-vocab-deck.js. The house palette, typefaces and layout are
+ * inherited; only the exam-specific pieces are added here.
+ *
+ * THE LADDER: 18pt kicker, 24pt part of speech and glosses, 28pt context
+ * sentence, 64pt headword, 100pt clock (the existing .timer-readout, not
+ * restyled). 24 to 28 is 16.7%, the narrowest step the design check accepts.
+ */
+
+/* The hero image is the front page. It covers the whole slide and the title sits
+ * on it, so the slide reads as one banner rather than a picture with a caption
+ * underneath. `padding: 0` and the justify override are what let the picture
+ * reach every edge — quiz-deck.css pads the section and pins it to the top.
+ *
+ * NOTHING HERE MAY SET `position`. Reveal keeps every slide absolutely
+ * positioned in one row; a `position: relative` cover leaves the row and drags
+ * all the slides after it down the page, which shows up as blank screenshots and
+ * a kicker peeking in at the bottom edge. The dark scrim is therefore a second
+ * background layer on the section itself, written by the generator, not a child
+ * element. */
+.reveal .slides section.quiz-cover.vocab-cover {
+  padding: 0 !important;
+  justify-content: flex-end !important;
+  align-items: stretch;
+  background-size: cover;
+  background-position: center 38%;
+  background-repeat: no-repeat;
+}
+
+.reveal .vocab-cover .quiz-title-block {
+  flex: 0 0 auto;
+  padding: 0 48px 56px 48px;
+}
+
+.reveal .vocab-cover h1 {
+  color: #ffffff;
+  font-size: 64pt;
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* The question slide: headword, the sentence that carries it, four glosses, the
+ * clock pinned left. */
+.reveal .vocab-question-body {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* The headword: the one thing on the slide the class must read first. No part
+ * of speech is printed — the sentence shows how the word is used. */
+.reveal .vocab-headword {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 64pt;
+  line-height: 1.05;
+  color: var(--text-color);
+}
+
+/* The context sentence. It is the reading task, so it takes the step above the
+ * glosses; the bold target word is the only emphasis on the slide. */
+.reveal .vocab-sentence {
+  margin: 26px 0 0 0;
+  font-size: 28pt;
+  line-height: 1.35;
+  color: var(--text-color);
+}
+
+.reveal .vocab-sentence strong {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+
+/* Four glosses in a two-column grid, the same shape the grammar deck uses for
+ * its options, so the two papers look like the same instrument. */
+.reveal .vocab-glosses {
+  list-style: none;
+  margin: 30px 0 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 96px;
+  row-gap: 16px;
+}
+
+.reveal .vocab-glosses li {
+  margin: 0;
+  padding: 0;
+  font-size: 24pt;
+  line-height: 1.3;
+}
+
+.reveal .vocab-glosses li::before {
+  content: none;
+}
+
+.reveal .vocab-glosses .opt-letter {
+  display: inline-block;
+  width: 1.5em;
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+
+/* Ready and finished slides: the divider h1 plus a centred note. */
+.reveal .vocab-note {
+  margin: 14px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.4;
+  color: var(--muted-color);
+}
+
+/* The level chooser. */
+.reveal .vocab-toc {
+  display: flex;
+  gap: 120px;
+  margin-top: 48px;
+}
+
+.reveal .vocab-toc a {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 48pt;
+  color: var(--accent-text-color);
+  text-decoration: none;
+}
+
+.reveal .vocab-toc a:hover {
+  text-decoration: underline;
+}

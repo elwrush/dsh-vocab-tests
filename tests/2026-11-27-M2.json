@@ -1,0 +1,289 @@
+{
+  "test": "VOCABULARY TEST 1",
+  "entry_id": "2026-11-27-M2",
+  "level": "M2",
+  "date": "2026-11-27",
+  "academic_year": 2027,
+  "term": "Term 2",
+  "week": 1,
+  "focus": "Oxford 5000 bands B1 and B2: people, things, places and everyday school life",
+  "bands": {
+    "B1": 8,
+    "B2": 2,
+    "C1": 0
+  },
+  "max_marks": 10,
+  "seconds": 15,
+  "items": [
+    {
+      "number": 1,
+      "word": "valuable",
+      "pos": "adjective",
+      "band": "B1",
+      "sentence": "The museum keeps its most valuable pieces in a locked room.",
+      "answer": "A",
+      "key": "expensive",
+      "options": [
+        {
+          "text": "expensive",
+          "band": "A1"
+        },
+        {
+          "text": "old",
+          "band": "A1"
+        },
+        {
+          "text": "heavy",
+          "band": "A2"
+        },
+        {
+          "text": "famous",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "word": "talent",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "Her talent as a pianist was already clear at twelve.",
+      "answer": "D",
+      "key": "skill",
+      "options": [
+        {
+          "text": "success",
+          "band": "A1"
+        },
+        {
+          "text": "progress",
+          "band": "A2"
+        },
+        {
+          "text": "practice",
+          "band": "A1"
+        },
+        {
+          "text": "skill",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "word": "duty",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "It is the guard's duty to check every car that comes through the gate.",
+      "answer": "C",
+      "key": "job",
+      "options": [
+        {
+          "text": "choice",
+          "band": "A2"
+        },
+        {
+          "text": "habit",
+          "band": "A2"
+        },
+        {
+          "text": "job",
+          "band": "A1"
+        },
+        {
+          "text": "right",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "word": "location",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "The new hotel has a perfect location, and the rooms are large.",
+      "answer": "C",
+      "key": "place",
+      "options": [
+        {
+          "text": "view",
+          "band": "A2"
+        },
+        {
+          "text": "name",
+          "band": "A1"
+        },
+        {
+          "text": "place",
+          "band": "A1"
+        },
+        {
+          "text": "size",
+          "band": "A2"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "word": "path",
+      "pos": "noun",
+      "band": "B1",
+      "sentence": "We walked along a narrow path through the rice fields to reach the village.",
+      "answer": "D",
+      "key": "way",
+      "options": [
+        {
+          "text": "wall",
+          "band": "A1"
+        },
+        {
+          "text": "river",
+          "band": "A1"
+        },
+        {
+          "text": "fence",
+          "band": "B1"
+        },
+        {
+          "text": "way",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "word": "annoyed",
+      "pos": "adjective",
+      "band": "B1",
+      "sentence": "She was annoyed because the bus was forty minutes late.",
+      "answer": "B",
+      "key": "angry",
+      "options": [
+        {
+          "text": "careful",
+          "band": "A2"
+        },
+        {
+          "text": "angry",
+          "band": "A1"
+        },
+        {
+          "text": "happy",
+          "band": "A1"
+        },
+        {
+          "text": "quiet",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "word": "peaceful",
+      "pos": "adjective",
+      "band": "B1",
+      "sentence": "The lake is peaceful at sunrise, before most people are awake.",
+      "answer": "A",
+      "key": "calm",
+      "options": [
+        {
+          "text": "calm",
+          "band": "B1"
+        },
+        {
+          "text": "deep",
+          "band": "A2"
+        },
+        {
+          "text": "cold",
+          "band": "A1"
+        },
+        {
+          "text": "busy",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "word": "generous",
+      "pos": "adjective",
+      "band": "B1",
+      "sentence": "The restaurant serves generous portions of chips.",
+      "answer": "D",
+      "key": "large",
+      "options": [
+        {
+          "text": "hot",
+          "band": "A1"
+        },
+        {
+          "text": "fresh",
+          "band": "A2"
+        },
+        {
+          "text": "cheap",
+          "band": "A1"
+        },
+        {
+          "text": "large",
+          "band": "A1"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "word": "adequate",
+      "pos": "adjective",
+      "band": "B2",
+      "sentence": "The light in the room was adequate.",
+      "answer": "B",
+      "key": "enough",
+      "options": [
+        {
+          "text": "bright",
+          "band": "A2"
+        },
+        {
+          "text": "enough",
+          "band": "A1"
+        },
+        {
+          "text": "modern",
+          "band": "A1"
+        },
+        {
+          "text": "safe",
+          "band": "A2"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "word": "affordable",
+      "pos": "adjective",
+      "band": "B2",
+      "sentence": "These flats are affordable for young families on one salary.",
+      "answer": "A",
+      "key": "cheap",
+      "options": [
+        {
+          "text": "cheap",
+          "band": "A1"
+        },
+        {
+          "text": "free",
+          "band": "A1"
+        },
+        {
+          "text": "quiet",
+          "band": "A1"
+        },
+        {
+          "text": "expensive",
+          "band": "A1"
+        }
+      ]
+    }
+  ]
+}
