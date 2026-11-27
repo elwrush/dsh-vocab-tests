@@ -40,6 +40,16 @@ function fail(message) {
   throw new Error(message);
 }
 
+/* Windows can keep a handle on the clone for a moment after git exits. A
+ * leftover temp directory is not worth failing a deploy that already worked. */
+function cleanup(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true });
+  } catch {
+    /* the OS clears TEMP */
+  }
+}
+
 function readIndex() {
   if (!fs.existsSync(INDEX_FILE)) fail(`no deck index at ${INDEX_FILE}`);
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8').replace(/^\uFEFF/, ''));
@@ -180,7 +190,7 @@ function main() {
 
   if (dryRun) {
     console.log(JSON.stringify({ ...result, stage: 'dry-run' }, null, 2));
-    fs.rmSync(work, { recursive: true, force: true });
+    cleanup(work);
     return;
   }
 
@@ -198,7 +208,7 @@ function main() {
   }
 
   console.log(JSON.stringify(result, null, 2));
-  fs.rmSync(work, { recursive: true, force: true });
+  cleanup(work);
 }
 
 if (require.main === module) {

@@ -13,14 +13,14 @@
     "C1": 0
   },
   "max_marks": 10,
-  "seconds": 15,
+  "seconds": 10,
   "items": [
     {
       "number": 1,
       "word": "valuable",
       "pos": "adjective",
       "band": "B1",
-      "sentence": "The museum keeps its most valuable pieces in a locked room.",
+      "sentence": "The museum keeps its valuable pieces in a locked room.",
       "answer": "A",
       "key": "expensive",
       "options": [
@@ -52,12 +52,12 @@
       "key": "skill",
       "options": [
         {
-          "text": "success",
-          "band": "A1"
-        },
-        {
           "text": "progress",
           "band": "A2"
+        },
+        {
+          "text": "success",
+          "band": "A1"
         },
         {
           "text": "practice",
@@ -79,8 +79,8 @@
       "key": "job",
       "options": [
         {
-          "text": "choice",
-          "band": "A2"
+          "text": "right",
+          "band": "A1"
         },
         {
           "text": "habit",
@@ -91,8 +91,8 @@
           "band": "A1"
         },
         {
-          "text": "right",
-          "band": "A1"
+          "text": "choice",
+          "band": "A2"
         }
       ]
     },
@@ -101,25 +101,25 @@
       "word": "location",
       "pos": "noun",
       "band": "B1",
-      "sentence": "The new hotel has a perfect location, and the rooms are large.",
+      "sentence": "The new hotel has a perfect location.",
       "answer": "C",
       "key": "place",
       "options": [
         {
-          "text": "view",
-          "band": "A2"
+          "text": "garden",
+          "band": "A1"
         },
         {
-          "text": "name",
-          "band": "A1"
+          "text": "view",
+          "band": "A2"
         },
         {
           "text": "place",
           "band": "A1"
         },
         {
-          "text": "size",
-          "band": "A2"
+          "text": "name",
+          "band": "A1"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "word": "path",
       "pos": "noun",
       "band": "B1",
-      "sentence": "We walked along a narrow path through the rice fields to reach the village.",
+      "sentence": "The path wound through the rice fields to the village.",
       "answer": "D",
       "key": "way",
       "options": [
@@ -137,12 +137,12 @@
           "band": "A1"
         },
         {
-          "text": "river",
-          "band": "A1"
-        },
-        {
           "text": "fence",
           "band": "B1"
+        },
+        {
+          "text": "river",
+          "band": "A1"
         },
         {
           "text": "way",
@@ -155,24 +155,24 @@
       "word": "annoyed",
       "pos": "adjective",
       "band": "B1",
-      "sentence": "She was annoyed because the bus was forty minutes late.",
+      "sentence": "The delay left her annoyed for the rest of the afternoon.",
       "answer": "B",
       "key": "angry",
       "options": [
         {
-          "text": "careful",
-          "band": "A2"
+          "text": "quiet",
+          "band": "A1"
         },
         {
           "text": "angry",
           "band": "A1"
         },
         {
-          "text": "happy",
+          "text": "tired",
           "band": "A1"
         },
         {
-          "text": "quiet",
+          "text": "bored",
           "band": "A1"
         }
       ]
@@ -182,7 +182,7 @@
       "word": "peaceful",
       "pos": "adjective",
       "band": "B1",
-      "sentence": "The lake is peaceful at sunrise, before most people are awake.",
+      "sentence": "The lake looked peaceful in the early light.",
       "answer": "A",
       "key": "calm",
       "options": [
@@ -195,11 +195,11 @@
           "band": "A2"
         },
         {
-          "text": "cold",
+          "text": "large",
           "band": "A1"
         },
         {
-          "text": "busy",
+          "text": "cold",
           "band": "A1"
         }
       ]
@@ -214,15 +214,15 @@
       "key": "large",
       "options": [
         {
-          "text": "hot",
-          "band": "A1"
-        },
-        {
           "text": "fresh",
           "band": "A2"
         },
         {
           "text": "cheap",
+          "band": "A1"
+        },
+        {
+          "text": "hot",
           "band": "A1"
         },
         {
@@ -272,15 +272,15 @@
           "band": "A1"
         },
         {
-          "text": "free",
-          "band": "A1"
-        },
-        {
           "text": "quiet",
           "band": "A1"
         },
         {
           "text": "expensive",
+          "band": "A1"
+        },
+        {
+          "text": "free",
           "band": "A1"
         }
       ]
