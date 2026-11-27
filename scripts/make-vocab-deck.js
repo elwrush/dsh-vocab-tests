@@ -158,7 +158,7 @@ function validatePaper(paper, { registry, label }) {
   const problems = [];
   if (!['M2', 'M3'].includes(paper.level)) problems.push(`level is ${paper.level}`);
   if (paper.max_marks !== 10) problems.push('max_marks must be 10');
-  if (paper.seconds !== 10) problems.push('seconds must be 10');
+  if (paper.seconds !== 15) problems.push('seconds must be 15');
   if (!paper.bands || typeof paper.bands !== 'object') problems.push('bands must state the quota');
 
   const items = Array.isArray(paper.items) ? paper.items : [];
