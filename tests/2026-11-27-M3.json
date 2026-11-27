@@ -33,11 +33,11 @@
           "band": "A2"
         },
         {
-          "text": "cost",
+          "text": "result",
           "band": "A1"
         },
         {
-          "text": "result",
+          "text": "cost",
           "band": "A1"
         }
       ]
@@ -60,11 +60,11 @@
           "band": "A1"
         },
         {
-          "text": "short",
+          "text": "sad",
           "band": "A1"
         },
         {
-          "text": "famous",
+          "text": "boring",
           "band": "A1"
         }
       ]
@@ -83,11 +83,11 @@
           "band": "B1"
         },
         {
-          "text": "power",
+          "text": "heat",
           "band": "A2"
         },
         {
-          "text": "heat",
+          "text": "power",
           "band": "A2"
         },
         {
@@ -106,15 +106,15 @@
       "key": "workers",
       "options": [
         {
+          "text": "guests",
+          "band": "A2"
+        },
+        {
           "text": "owners",
           "band": "A2"
         },
         {
           "text": "managers",
-          "band": "A2"
-        },
-        {
-          "text": "guests",
           "band": "A2"
         },
         {
@@ -133,16 +133,16 @@
       "key": "need",
       "options": [
         {
-          "text": "crime",
-          "band": "A2"
+          "text": "traffic",
+          "band": "A1"
         },
         {
           "text": "disease",
           "band": "A2"
         },
         {
-          "text": "traffic",
-          "band": "A1"
+          "text": "crime",
+          "band": "A2"
         },
         {
           "text": "need",
@@ -155,25 +155,25 @@
       "word": "coincidence",
       "pos": "noun",
       "band": "B2",
-      "sentence": "The police decided that the two names on the list were a coincidence.",
+      "sentence": "The police concluded that the same two names had appeared on both lists by coincidence.",
       "answer": "C",
       "key": "chance",
       "options": [
         {
-          "text": "mistake",
-          "band": "A1"
+          "text": "luck",
+          "band": "A2"
         },
         {
-          "text": "accident",
-          "band": "A2"
+          "text": "design",
+          "band": "A1"
         },
         {
           "text": "chance",
           "band": "A2"
         },
         {
-          "text": "surprise",
-          "band": "A2"
+          "text": "mistake",
+          "band": "A1"
         }
       ]
     },
@@ -182,7 +182,7 @@
       "word": "anxious",
       "pos": "adjective",
       "band": "B2",
-      "sentence": "She was anxious about the exam results and could not sleep.",
+      "sentence": "She was anxious about the exam results.",
       "answer": "A",
       "key": "worried",
       "options": [
@@ -195,12 +195,12 @@
           "band": "A1"
         },
         {
-          "text": "upset",
-          "band": "B1"
-        },
-        {
           "text": "angry",
           "band": "A1"
+        },
+        {
+          "text": "upset",
+          "band": "B1"
         }
       ]
     },
@@ -214,7 +214,7 @@
       "key": "real",
       "options": [
         {
-          "text": "old",
+          "text": "expensive",
           "band": "A1"
         },
         {
@@ -222,7 +222,7 @@
           "band": "A1"
         },
         {
-          "text": "expensive",
+          "text": "old",
           "band": "A1"
         },
         {
@@ -245,16 +245,16 @@
           "band": "A1"
         },
         {
-          "text": "promise",
-          "band": "A2"
+          "text": "duty",
+          "band": "B1"
         },
         {
           "text": "choice",
           "band": "A2"
         },
         {
-          "text": "duty",
-          "band": "B1"
+          "text": "promise",
+          "band": "A2"
         }
       ]
     },
@@ -272,7 +272,7 @@
           "band": "A2"
         },
         {
-          "text": "small",
+          "text": "useful",
           "band": "A1"
         },
         {
@@ -280,7 +280,7 @@
           "band": "B1"
         },
         {
-          "text": "useful",
+          "text": "small",
           "band": "A1"
         }
       ]

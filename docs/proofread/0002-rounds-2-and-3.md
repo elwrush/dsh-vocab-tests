@@ -52,11 +52,16 @@ context had already removed three of the four meanings.
 Items 2, 3, 8, 9 and 10 passed. Item 3 was marked advisory only: "the guard's
 duty" is the ordinary frame, so the item sits at the easy end but holds.
 
-### M3 round 3
+### M3 round 3 — one fatal item
 
-Ran against the round-2 build; its report is held in the session log rather than
-here because it arrived after the record was written. Nothing in it required a
-change that is not already in the papers as shipped.
+| Item | Finding | Change |
+| --- | --- | --- |
+| 6 `coincidence` | **fatal**: `chance` cannot stand in "were a \_\_\_" (that reads as an opportunity), and `accident` was a second defensible answer | Frame moved to "by \_\_\_": "The police concluded that the same two names had appeared on both lists by coincidence"; options chance / mistake / design / luck |
+| 2 `suitable` | `famous` and `short` die after "for" — English says "famous for its beaches", "short enough for" | Options changed to funny / right / boring / sad |
+| 7 `anxious` | "and could not sleep" stated the effect, so the meaning was readable without the word (guessable 3) | Tell cut: "She was anxious about the exam results." |
+
+Items 1, 3, 4, 5, 8, 9 and 10 held the rule; 5 was named the model item. The
+blind answer again matched the drawn key on all ten.
 
 ## What this record is evidence of
 

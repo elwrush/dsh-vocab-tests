@@ -52,12 +52,12 @@
       "key": "skill",
       "options": [
         {
-          "text": "progress",
-          "band": "A2"
-        },
-        {
           "text": "success",
           "band": "A1"
+        },
+        {
+          "text": "progress",
+          "band": "A2"
         },
         {
           "text": "practice",
@@ -79,8 +79,8 @@
       "key": "job",
       "options": [
         {
-          "text": "right",
-          "band": "A1"
+          "text": "choice",
+          "band": "A2"
         },
         {
           "text": "habit",
@@ -91,8 +91,8 @@
           "band": "A1"
         },
         {
-          "text": "choice",
-          "band": "A2"
+          "text": "right",
+          "band": "A1"
         }
       ]
     },
@@ -106,20 +106,20 @@
       "key": "place",
       "options": [
         {
-          "text": "garden",
+          "text": "name",
           "band": "A1"
         },
         {
-          "text": "view",
-          "band": "A2"
+          "text": "garden",
+          "band": "A1"
         },
         {
           "text": "place",
           "band": "A1"
         },
         {
-          "text": "name",
-          "band": "A1"
+          "text": "view",
+          "band": "A2"
         }
       ]
     },
@@ -137,12 +137,12 @@
           "band": "A1"
         },
         {
-          "text": "fence",
-          "band": "B1"
-        },
-        {
           "text": "river",
           "band": "A1"
+        },
+        {
+          "text": "fence",
+          "band": "B1"
         },
         {
           "text": "way",
@@ -160,7 +160,7 @@
       "key": "angry",
       "options": [
         {
-          "text": "quiet",
+          "text": "bored",
           "band": "A1"
         },
         {
@@ -168,11 +168,11 @@
           "band": "A1"
         },
         {
-          "text": "tired",
+          "text": "quiet",
           "band": "A1"
         },
         {
-          "text": "bored",
+          "text": "tired",
           "band": "A1"
         }
       ]
@@ -195,11 +195,11 @@
           "band": "A2"
         },
         {
-          "text": "large",
+          "text": "cold",
           "band": "A1"
         },
         {
-          "text": "cold",
+          "text": "large",
           "band": "A1"
         }
       ]
@@ -214,16 +214,16 @@
       "key": "large",
       "options": [
         {
-          "text": "fresh",
-          "band": "A2"
-        },
-        {
           "text": "cheap",
           "band": "A1"
         },
         {
           "text": "hot",
           "band": "A1"
+        },
+        {
+          "text": "fresh",
+          "band": "A2"
         },
         {
           "text": "large",
@@ -272,15 +272,15 @@
           "band": "A1"
         },
         {
-          "text": "quiet",
-          "band": "A1"
-        },
-        {
           "text": "expensive",
           "band": "A1"
         },
         {
           "text": "free",
+          "band": "A1"
+        },
+        {
+          "text": "quiet",
           "band": "A1"
         }
       ]

@@ -1037,7 +1037,7 @@
  * glosses; the bold target word is the only emphasis on the slide. */
 .reveal .vocab-sentence {
   margin: 26px 0 0 0;
-  font-size: 28pt;
+  font-size: 30pt;
   line-height: 1.35;
   color: var(--text-color);
 }
@@ -1062,7 +1062,7 @@
 .reveal .vocab-glosses li {
   margin: 0;
   padding: 0;
-  font-size: 24pt;
+  font-size: 26pt;
   line-height: 1.3;
 }
 
@@ -1077,10 +1077,14 @@
   color: var(--accent-text-color);
 }
 
-/* Ready and finished slides: the divider h1 plus a centred note. */
-.reveal .vocab-note {
+/* Ready and finished slides: the divider h1 plus a centred note. The selector
+ * carries .slides section.section-divider p because base-styles sets that at
+ * 24pt and, at three classes and an element, it beats a bare class — the note
+ * rendered at 24pt beside 26pt glosses and the design check failed the deck for
+ * a near-pair it could not see in my own rule. */
+.reveal .slides section.section-divider p.vocab-note {
   margin: 14px 0 0 0;
-  font-size: 24pt;
+  font-size: 30pt;
   line-height: 1.4;
   color: var(--muted-color);
 }
@@ -1102,4 +1106,11 @@
 
 .reveal .vocab-toc a:hover {
   text-decoration: underline;
+}
+
+/* The countdown's Start/Stop buttons. They take the gloss size, not the 24pt
+ * body default: a 24pt control beside a 26pt gloss is exactly the near-pair the
+ * design check fails a deck for, and 26 keeps the two looking like one layer. */
+.reveal .timer-btn {
+  font-size: 26pt;
 }
