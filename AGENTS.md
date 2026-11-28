@@ -31,6 +31,7 @@ used.
 | `scripts/assign-letters.js` | Draws the ten answer letters and places each key |
 | `scripts/make-vocab-deck.js` | Builds the reveal.js deck from the two papers |
 | `scripts/make-answer-sheets.js` | Prints one booklet per class, two pages per student (A/B) |
+| `scripts/make-vocab-leaderboard.js` | Renders the A4 leaderboard poster from the standings view |
 | `references/vocab-deck.css` | The exam components appended to the revealjs deck |
 | `assets/` | Cover band (hero image), Cambridge and ACT logos |
 | `SLIDES/VOCAB-<ddmmyy>/` | The built deck |
@@ -109,11 +110,33 @@ used.
   into the branch, rebuilds the landing page from that index, commits and pushes.
 - **The landing page indexes a deck as `VOCABULARY TEST <n> - <d Month yyyy>`,**
   the label recorded in `SLIDES/decks.json`, not the folder name. A new week
-  appends one entry and re-runs the script.
+  appends one entry and re-runs the script. The index also carries the
+  leaderboard as its own card, served from `PDF/LEADERBOARD/`.
 - The deck URL is `https://elwrush.github.io/dsh-vocab-tests/<FOLDER>/`.
 - **A push is not a live page.** After the first deploy, confirm Pages is enabled
   for the branch (Settings → Pages → `gh-pages`); the script reports the live
   state it can read.
+
+## The leaderboard
+
+`node scripts\make-vocab-leaderboard.js --publish-dir PDF\LEADERBOARD` renders
+`vocab_entry_rankings` onto the current-affairs poster — the same renderer the
+spelling leaderboard uses, so the two look like one series.
+
+- **Podium** is the top five by **cumulative** mark; the MOVE column is the
+  change in cumulative rank since the previous paper, and TOTAL is
+  `cumulative / entries × 10`.
+- **Most improved** is the top five by `improvement_net`, and it is empty until a
+  student has sat two papers — the poster prints that reason rather than five
+  blank rows.
+- **`--demo`** renders the design from invented rows without touching the
+  database, which is how the layout is reviewed before the first paper is marked.
+  Its output belongs in `docs/design/`, never in `PDF/` with the real sheets.
+- The page is written twice from one render: the printable copy points the hero
+  at an absolute `file://` URL, and the web copy at `img/hero.png`, with the
+  image copied beside it. The script **fails** if a `file://` URL survives into
+  the web copy — that is the check that keeps a published page from losing its
+  hero.
 
 ## The printed sheet
 
@@ -231,8 +254,11 @@ Built and verified 2026-11-27: two papers (M2, M3) to the band mix, each
 independently proofread blind three times with the findings applied, the 26-slide deck
 (10-second clock, beeps on the last two seconds, no part of speech, full-bleed hero cover), four class
 answer-sheet booklets (M2-4A, M3-3A, M3-4A, M3-5A), and the Oxford band registry
-rebuilt from Oxford's PDFs. Deck published to `gh-pages` and indexed as
-`VOCABULARY TEST 1 - 27 November 2026`.
+rebuilt from Oxford's PDFs. Published to `gh-pages` and indexed as
+`VOCABULARY TEST 1 - 27 November 2026`, with the leaderboard page beside it;
+both keys are registered in Supabase. The answer-letter draw was measured over
+20,000 papers and corrected: it now draws which two letters take three slots
+(A 25.01 / B 25.01 / C 24.98 / D 25.00%).
 
 Not built: the ten-row OCR recipe and the model-marking path that writes into
 vocab_entry_scores. The tables and the standings view are live and hold both

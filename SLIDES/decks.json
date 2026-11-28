@@ -1,6 +1,12 @@
 {
   "decks": [
     {
+      "order": 2,
+      "folder": "VOCABULARY-LEADERBOARD",
+      "source": "PDF/LEADERBOARD",
+      "title": "VOCABULARY LEADERBOARD"
+    },
+    {
       "order": 1,
       "folder": "VOCABULARY-TEST-1",
       "source": "SLIDES/VOCAB-271126",
