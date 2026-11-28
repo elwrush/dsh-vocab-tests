@@ -21,23 +21,23 @@
       "pos": "adjective",
       "band": "B1",
       "sentence": "The museum keeps its valuable pieces in a locked room.",
-      "answer": "A",
+      "answer": "D",
       "key": "expensive",
       "options": [
         {
-          "text": "expensive",
-          "band": "A1"
+          "text": "heavy",
+          "band": "A2"
         },
         {
           "text": "old",
           "band": "A1"
         },
         {
-          "text": "heavy",
-          "band": "A2"
+          "text": "famous",
+          "band": "A1"
         },
         {
-          "text": "famous",
+          "text": "expensive",
           "band": "A1"
         }
       ]
@@ -52,7 +52,7 @@
       "key": "skill",
       "options": [
         {
-          "text": "success",
+          "text": "practice",
           "band": "A1"
         },
         {
@@ -60,7 +60,7 @@
           "band": "A2"
         },
         {
-          "text": "practice",
+          "text": "success",
           "band": "A1"
         },
         {
@@ -75,17 +75,9 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "It is the guard's duty to check every car that comes through the gate.",
-      "answer": "C",
+      "answer": "A",
       "key": "job",
       "options": [
-        {
-          "text": "choice",
-          "band": "A2"
-        },
-        {
-          "text": "habit",
-          "band": "A2"
-        },
         {
           "text": "job",
           "band": "A1"
@@ -93,6 +85,14 @@
         {
           "text": "right",
           "band": "A1"
+        },
+        {
+          "text": "choice",
+          "band": "A2"
+        },
+        {
+          "text": "habit",
+          "band": "A2"
         }
       ]
     },
@@ -110,16 +110,16 @@
           "band": "A1"
         },
         {
-          "text": "garden",
-          "band": "A1"
+          "text": "view",
+          "band": "A2"
         },
         {
           "text": "place",
           "band": "A1"
         },
         {
-          "text": "view",
-          "band": "A2"
+          "text": "garden",
+          "band": "A1"
         }
       ]
     },
@@ -129,15 +129,11 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "The path wound through the rice fields to the village.",
-      "answer": "D",
+      "answer": "A",
       "key": "way",
       "options": [
         {
-          "text": "wall",
-          "band": "A1"
-        },
-        {
-          "text": "river",
+          "text": "way",
           "band": "A1"
         },
         {
@@ -145,7 +141,11 @@
           "band": "B1"
         },
         {
-          "text": "way",
+          "text": "wall",
+          "band": "A1"
+        },
+        {
+          "text": "river",
           "band": "A1"
         }
       ]
@@ -168,11 +168,11 @@
           "band": "A1"
         },
         {
-          "text": "quiet",
+          "text": "tired",
           "band": "A1"
         },
         {
-          "text": "tired",
+          "text": "quiet",
           "band": "A1"
         }
       ]
@@ -183,17 +183,9 @@
       "pos": "adjective",
       "band": "B1",
       "sentence": "The lake looked peaceful in the early light.",
-      "answer": "A",
+      "answer": "D",
       "key": "calm",
       "options": [
-        {
-          "text": "calm",
-          "band": "B1"
-        },
-        {
-          "text": "deep",
-          "band": "A2"
-        },
         {
           "text": "cold",
           "band": "A1"
@@ -201,6 +193,14 @@
         {
           "text": "large",
           "band": "A1"
+        },
+        {
+          "text": "deep",
+          "band": "A2"
+        },
+        {
+          "text": "calm",
+          "band": "B1"
         }
       ]
     },
@@ -210,7 +210,7 @@
       "pos": "adjective",
       "band": "B1",
       "sentence": "The restaurant serves generous portions of chips.",
-      "answer": "D",
+      "answer": "C",
       "key": "large",
       "options": [
         {
@@ -222,12 +222,12 @@
           "band": "A1"
         },
         {
-          "text": "fresh",
-          "band": "A2"
-        },
-        {
           "text": "large",
           "band": "A1"
+        },
+        {
+          "text": "fresh",
+          "band": "A2"
         }
       ]
     },
@@ -237,13 +237,9 @@
       "pos": "adjective",
       "band": "B2",
       "sentence": "The light in the room was adequate.",
-      "answer": "B",
+      "answer": "A",
       "key": "enough",
       "options": [
-        {
-          "text": "bright",
-          "band": "A2"
-        },
         {
           "text": "enough",
           "band": "A1"
@@ -255,6 +251,10 @@
         {
           "text": "safe",
           "band": "A2"
+        },
+        {
+          "text": "bright",
+          "band": "A2"
         }
       ]
     },
@@ -264,23 +264,23 @@
       "pos": "adjective",
       "band": "B2",
       "sentence": "These flats are affordable for young families on one salary.",
-      "answer": "A",
+      "answer": "B",
       "key": "cheap",
       "options": [
-        {
-          "text": "cheap",
-          "band": "A1"
-        },
         {
           "text": "expensive",
           "band": "A1"
         },
         {
-          "text": "free",
+          "text": "cheap",
           "band": "A1"
         },
         {
           "text": "quiet",
+          "band": "A1"
+        },
+        {
+          "text": "free",
           "band": "A1"
         }
       ]

@@ -21,9 +21,13 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "A high temperature and a sore throat are the first symptoms of flu.",
-      "answer": "B",
+      "answer": "C",
       "key": "sign",
       "options": [
+        {
+          "text": "cost",
+          "band": "A1"
+        },
         {
           "text": "cause",
           "band": "A2"
@@ -35,10 +39,6 @@
         {
           "text": "result",
           "band": "A1"
-        },
-        {
-          "text": "cost",
-          "band": "A1"
         }
       ]
     },
@@ -48,23 +48,23 @@
       "pos": "adjective",
       "band": "B1",
       "sentence": "The teacher checked the film's age rating and said it was suitable for children under twelve.",
-      "answer": "B",
+      "answer": "D",
       "key": "right",
       "options": [
-        {
-          "text": "funny",
-          "band": "A1"
-        },
-        {
-          "text": "right",
-          "band": "A1"
-        },
         {
           "text": "sad",
           "band": "A1"
         },
         {
           "text": "boring",
+          "band": "A1"
+        },
+        {
+          "text": "funny",
+          "band": "A1"
+        },
+        {
+          "text": "right",
           "band": "A1"
         }
       ]
@@ -75,15 +75,11 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "The pressure inside the tyre was far too low for a long drive.",
-      "answer": "A",
+      "answer": "D",
       "key": "force",
       "options": [
         {
-          "text": "force",
-          "band": "B1"
-        },
-        {
-          "text": "heat",
+          "text": "weight",
           "band": "A2"
         },
         {
@@ -91,8 +87,12 @@
           "band": "A2"
         },
         {
-          "text": "weight",
+          "text": "heat",
           "band": "A2"
+        },
+        {
+          "text": "force",
+          "band": "B1"
         }
       ]
     },
@@ -102,24 +102,24 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "The staff at the hotel were friendly and spoke good English.",
-      "answer": "D",
+      "answer": "C",
       "key": "workers",
       "options": [
-        {
-          "text": "guests",
-          "band": "A2"
-        },
-        {
-          "text": "owners",
-          "band": "A2"
-        },
         {
           "text": "managers",
           "band": "A2"
         },
         {
+          "text": "guests",
+          "band": "A2"
+        },
+        {
           "text": "workers",
           "band": "A1"
+        },
+        {
+          "text": "owners",
+          "band": "A2"
         }
       ]
     },
@@ -129,7 +129,7 @@
       "pos": "noun",
       "band": "B1",
       "sentence": "The charity works to reduce poverty in the north of the country.",
-      "answer": "D",
+      "answer": "B",
       "key": "need",
       "options": [
         {
@@ -137,16 +137,16 @@
           "band": "A1"
         },
         {
-          "text": "disease",
-          "band": "A2"
+          "text": "need",
+          "band": "A1"
         },
         {
           "text": "crime",
           "band": "A2"
         },
         {
-          "text": "need",
-          "band": "A1"
+          "text": "disease",
+          "band": "A2"
         }
       ]
     },
@@ -156,12 +156,16 @@
       "pos": "noun",
       "band": "B2",
       "sentence": "The police concluded that the same two names had appeared on both lists by coincidence.",
-      "answer": "C",
+      "answer": "D",
       "key": "chance",
       "options": [
         {
           "text": "luck",
           "band": "A2"
+        },
+        {
+          "text": "mistake",
+          "band": "A1"
         },
         {
           "text": "design",
@@ -170,10 +174,6 @@
         {
           "text": "chance",
           "band": "A2"
-        },
-        {
-          "text": "mistake",
-          "band": "A1"
         }
       ]
     },
@@ -183,20 +183,20 @@
       "pos": "adjective",
       "band": "B2",
       "sentence": "She was anxious about the exam results.",
-      "answer": "A",
+      "answer": "C",
       "key": "worried",
       "options": [
         {
-          "text": "worried",
-          "band": "A2"
+          "text": "angry",
+          "band": "A1"
         },
         {
           "text": "excited",
           "band": "A1"
         },
         {
-          "text": "angry",
-          "band": "A1"
+          "text": "worried",
+          "band": "A2"
         },
         {
           "text": "upset",
@@ -210,15 +210,11 @@
       "pos": "adjective",
       "band": "B2",
       "sentence": "There is no doubt that the painting is genuine: three experts have examined it.",
-      "answer": "D",
+      "answer": "A",
       "key": "real",
       "options": [
         {
-          "text": "expensive",
-          "band": "A1"
-        },
-        {
-          "text": "famous",
+          "text": "real",
           "band": "A1"
         },
         {
@@ -226,7 +222,11 @@
           "band": "A1"
         },
         {
-          "text": "real",
+          "text": "expensive",
+          "band": "A1"
+        },
+        {
+          "text": "famous",
           "band": "A1"
         }
       ]
@@ -237,24 +237,24 @@
       "pos": "noun",
       "band": "C1",
       "sentence": "The dilemma kept her awake for two nights.",
-      "answer": "C",
+      "answer": "B",
       "key": "choice",
       "options": [
         {
-          "text": "mistake",
-          "band": "A1"
-        },
-        {
-          "text": "duty",
-          "band": "B1"
+          "text": "promise",
+          "band": "A2"
         },
         {
           "text": "choice",
           "band": "A2"
         },
         {
-          "text": "promise",
-          "band": "A2"
+          "text": "duty",
+          "band": "B1"
+        },
+        {
+          "text": "mistake",
+          "band": "A1"
         }
       ]
     },
@@ -272,7 +272,7 @@
           "band": "A2"
         },
         {
-          "text": "useful",
+          "text": "small",
           "band": "A1"
         },
         {
@@ -280,7 +280,7 @@
           "band": "B1"
         },
         {
-          "text": "small",
+          "text": "useful",
           "band": "A1"
         }
       ]

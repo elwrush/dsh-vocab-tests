@@ -21,7 +21,31 @@ const fs = require('fs');
 const path = require('path');
 
 const LETTERS = ['A', 'B', 'C', 'D'];
-const BAG = ['A', 'A', 'A', 'B', 'B', 'C', 'C', 'D', 'D', 'D'];
+
+/* Which two letters get three slots is DRAWN, not fixed.
+ *
+ * A constant bag of A,A,A,B,B,C,C,D,D,D is perfectly spread inside one paper and
+ * still hands A and D 30% of every key all term, against 20% for B and C — a
+ * ten-point bias a pupil can exploit by always answering A or D. Measured over
+ * 20,000 papers: A 30.00, B 20.00, C 20.00, D 30.00.
+ *
+ * Drawing one of the six pairs per paper keeps the paper at 3/2/2/3 (spread 1)
+ * and makes every letter's long-run share 25%: whichever pair is drawn gives its
+ * two letters three slots, the other two get two, and each letter is in half the
+ * pairs. */
+const PAIRS = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['B', 'C'], ['B', 'D'], ['C', 'D']];
+
+function bagFor(random) {
+  const [first, second] = PAIRS[Math.floor(random() * PAIRS.length)];
+  const counts = { A: 2, B: 2, C: 2, D: 2 };
+  counts[first] += 1;
+  counts[second] += 1;
+  const bag = [];
+  for (const letter of LETTERS) {
+    for (let i = 0; i < counts[letter]; i += 1) bag.push(letter);
+  }
+  return bag;
+}
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -58,7 +82,7 @@ function longestRun(letters) {
 
 function drawOrder(random) {
   for (let attempt = 0; attempt < 500; attempt += 1) {
-    const order = shuffle(BAG, random);
+    const order = shuffle(bagFor(random), random);
     if (longestRun(order) <= 2) return order;
   }
   throw new Error('could not draw an order with no run of three');
