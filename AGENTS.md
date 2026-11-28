@@ -126,6 +126,47 @@ used.
   fails the print instead of shipping.
 - A boxed **A** or **B** sits in the top-right corner of every page.
 
+## Database
+
+Project `hdpwaqprrgnndkgzmnan`. Three objects, applied from
+`db/migrations/2026-11-28-vocab-entry.sql`. The shape follows the spelling
+project (`public.spelling` + `spelling_competitions` + `spelling_standings`),
+which is this machine's standing implementation of cumulative and most-improved.
+
+| Object | Kind | Holds |
+| --- | --- | --- |
+| `vocab_entry_tests` | table | One paper: level, year, term, week, band mix, the ten-letter `key` jsonb, `key_hash` |
+| `vocab_entry_scores` | table | One **base** mark per student per paper. No per-item columns |
+| `vocab_entry_rankings` | view | Cumulative, improvement and five ranks — computed, nothing stored |
+
+- **`entry_id` is `<date>-<level>`** (`2026-11-27-M2`). A unique index on
+  (level, academic_year, term, week) stops the same week holding two M2 papers.
+- **Base marks only.** An entry ticket is ten letters; `response_id`
+  (`CLASS|ENTRY|STUDENT`) names the OCR passage and is filled by a trigger.
+- **Improvement is against the term's first paper**, exactly as
+  `spelling_standings` does it: `improvement_net = cumulative − baseline × entries_sat`.
+  It is **null until two papers are sat**, never zero, so "nothing yet" cannot be
+  read as "no improvement".
+- **Ranks are partitioned by class and by level, never school-wide.** Spelling
+  can rank the whole school because every class sits one paper; here M2 and M3
+  sit different papers, so a school-wide rank would compare two tests. Five
+  ranks: `rank_cumulative`, `rank_level_cumulative`, `rank_this_week`,
+  `rank_improvement`, `rank_level_improvement`.
+- **Absentees are excluded**, not scored zero: the view filters `status = 'marked'`.
+- **INSERT only** for marks: a second mark for the same student and paper is
+  refused by the unique key. Papers are upserted; marks are not.
+
+Two scripts read and write it:
+
+```
+node scripts\register-paper.js --m2 tests\<date>-M2.json --m3 tests\<date>-M3.json
+node scripts\show-standings.js [--term "Term 2"] [--level M2] [--class M2-4A] [--week 1]
+```
+
+`tools/test-standings.js` proves the view before any real marking exists: it
+inserts a throwaway term, checks cumulative, improvement, the tie and the
+exclusion of absentees, then deletes everything it inserted.
+
 ## The band registry
 
 `data/oxford-levels.json` is built by `tools/build-oxford-levels.py` from two
@@ -176,6 +217,14 @@ Oxford University Press PDFs in `_ref/`:
   **When screenshots come back blank, read a slide's `getBoundingClientRect()`
   before touching the content.**
 
+- **select=* 404s on this project; name the columns.** vocab_entry_tests?select=*
+  answered 404 while ?select=entry_id answered 200 on the same table, which
+  reads exactly like a missing table. Probe with a column, not with *, before
+  concluding an object was not created.
+- **supabase_sql executes but returns no rows.** A select count(*) reports
+  "SQL ok … 0 row(s) / No rows returned (normal for DDL)", so it is a way to
+  apply DDL and a blind way to read data. Verify through PostgREST instead.
+
 ## Status
 
 Built and verified 2026-11-27: two papers (M2, M3) to the band mix, each
@@ -185,4 +234,6 @@ answer-sheet booklets (M2-4A, M3-3A, M3-4A, M3-5A), and the Oxford band registry
 rebuilt from Oxford's PDFs. Deck published to `gh-pages` and indexed as
 `VOCABULARY TEST 1 - 27 November 2026`.
 
-Not built: the ten-row OCR recipe and the model-marking path into a database.
+Not built: the ten-row OCR recipe and the model-marking path that writes into
+vocab_entry_scores. The tables and the standings view are live and hold both
+papers' keys; no marks have been written yet.
