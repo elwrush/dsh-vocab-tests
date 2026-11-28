@@ -32,6 +32,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const crypto = require('crypto');
 const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -220,7 +221,7 @@ function buildModel(rows, options) {
       unit: 'Test',
       weekOf: `${term} \u00b7`,
       title: 'Vocabulary Leaderboard',
-      thisWeek: 'Student',
+      thisWeek: 'This week',
       move: 'Move',
       lastWeek: 'Last week',
       improved: `Most improved in ${term.toLowerCase()}`,
@@ -287,10 +288,17 @@ async function main() {
     /* Remove first: on Windows a copy over a file a browser still holds (or one
      * left read-only by the previous run) fails with EPERM, not EEXIST. */
     const heroTarget = path.join(dir, 'img', 'hero.png');
-    retry(() => {
-      if (fs.existsSync(heroTarget)) fs.rmSync(heroTarget, { force: true });
-      fs.copyFileSync(HERO, heroTarget);
-    });
+    /* If the pixels have not changed, do not touch the file at all. A browser
+     * tab holding the previous copy makes an overwrite fail with EPERM, and the
+     * hero is the same image every week — so the cheap check removes the whole
+     * class of failure. */
+    const digest = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    if (!fs.existsSync(heroTarget) || digest(heroTarget) !== digest(HERO)) {
+      retry(() => {
+        if (fs.existsSync(heroTarget)) fs.rmSync(heroTarget, { force: true });
+        fs.copyFileSync(HERO, heroTarget);
+      });
+    }
     const heroUrl = `file:///${HERO.replace(/\\/g, '/').replace(/ /g, '%20')}`;
     const webHtml = printHtml.split(heroUrl).join('img/hero.png');
     if (webHtml.includes('file:///')) throw new Error('a local file:// URL survived into the web copy');
