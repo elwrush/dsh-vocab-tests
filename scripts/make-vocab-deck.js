@@ -24,7 +24,7 @@
  *   --out <dir>       deck folder. Default: SLIDES/VOCAB-<ddmmyy> under the cwd.
  *   --image <file>    the cover band image.
  *   --levels <file>   Oxford band registry. Default: data/oxford-levels.json.
- *   --beep-from <n>   beep for the last n seconds. Default 5.
+ *   --beep-from <n>   beep for the last n seconds. Default 2.
  *   --advance <ms>    wait after zero. Default 1200.
  *
  * Nothing is written unless both papers pass validation.
@@ -158,7 +158,7 @@ function validatePaper(paper, { registry, label }) {
   const problems = [];
   if (!['M2', 'M3'].includes(paper.level)) problems.push(`level is ${paper.level}`);
   if (paper.max_marks !== 10) problems.push('max_marks must be 10');
-  if (paper.seconds !== 15) problems.push('seconds must be 15');
+  if (paper.seconds !== 10) problems.push('seconds must be 10');
   if (!paper.bands || typeof paper.bands !== 'object') problems.push('bands must state the quota');
 
   const items = Array.isArray(paper.items) ? paper.items : [];
@@ -447,7 +447,7 @@ ${sections.join('\n\n')}
 }
 
 function parseArgs(argv) {
-  const options = { m2: null, m3: null, out: null, image: null, levels: null, beepFrom: 5, advance: 1200 };
+  const options = { m2: null, m3: null, out: null, image: null, levels: null, beepFrom: 2, advance: 1200 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {

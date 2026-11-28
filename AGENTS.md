@@ -82,7 +82,7 @@ used.
 
 - **One word per slide.** Word at 64pt under the level kicker, the sentence at
   30pt with the target in bold accent, four glosses in a two-column grid at 26pt,
-  and a **15-second** countdown that beeps for the last five and then advances.
+  and a **10-second** countdown that beeps on the last **two** seconds only, then advances.
 - **No part of speech is printed.** The sentence shows how the word is used; the
   `pos` field stays in the paper JSON as metadata for the item writer only.
 - **The hero image is the front page.** It fills slide 1 and the title sits on
@@ -180,7 +180,7 @@ Oxford University Press PDFs in `_ref/`:
 
 Built and verified 2026-11-27: two papers (M2, M3) to the band mix, each
 independently proofread blind three times with the findings applied, the 26-slide deck
-(15-second clock, no part of speech, full-bleed hero cover), four class
+(10-second clock, beeps on the last two seconds, no part of speech, full-bleed hero cover), four class
 answer-sheet booklets (M2-4A, M3-3A, M3-4A, M3-5A), and the Oxford band registry
 rebuilt from Oxford's PDFs. Deck published to `gh-pages` and indexed as
 `VOCABULARY TEST 1 - 27 November 2026`.
