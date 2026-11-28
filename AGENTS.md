@@ -123,12 +123,18 @@ used.
 `vocab_entry_rankings` onto the current-affairs poster — the same renderer the
 spelling leaderboard uses, so the two look like one series.
 
-- **Podium** is the top five by **cumulative** mark; the MOVE column is the
-  change in cumulative rank since the previous paper, and TOTAL is
-  `cumulative / entries × 10`.
+- **Podium is this week's winners, not a cumulative table.** The five are
+  ordered by `rank_this_week`, so a pupil is measured against the paper they
+  have just sat. MOVE is the change of place since last week and the LAST WEEK
+  column is the place they held then (`—` when they were not ranked). **No score
+  is printed anywhere on the board**; a mark belongs in `show-standings.js` or a
+  report, not on the wall.
+- With one paper marked, every winner is NEW and LAST WEEK is `—`; from the
+  second paper the moves are real.
 - **Most improved** is the top five by `improvement_net`, and it is empty until a
   student has sat two papers — the poster prints that reason rather than five
-  blank rows.
+  blank rows. It is the one band where a number is the point, and it is a change
+  in marks, not a mark.
 - **`--demo`** renders the design from invented rows without touching the
   database, which is how the layout is reviewed before the first paper is marked.
   Its output belongs in `docs/design/`, never in `PDF/` with the real sheets.

@@ -41,6 +41,26 @@ const HERO = path.join(ROOT, 'assets', 'vocab-hero.png');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
 
+/* Windows: a file a browser tab still holds cannot be deleted or replaced and
+ * the error is EPERM, which reads like a permissions bug. A short retry clears
+ * the transient lock without the caller having to close anything. */
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function retry(attempt, times = 6) {
+  let last;
+  for (let i = 0; i < times; i += 1) {
+    try {
+      return attempt();
+    } catch (error) {
+      last = error;
+      sleepSync(250);
+    }
+  }
+  throw last;
+}
+
 function readEnv(file) {
   const values = {};
   for (const line of fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
@@ -91,7 +111,7 @@ async function fetchRows(options) {
 
   const filters = [
     'select=student_id,name,class_name,level,term,week,week_date,score,max_marks,entries_sat,' +
-    'cumulative_score,cumulative_pct,improvement_net,rank_cumulative,rank_improvement',
+    'cumulative_score,cumulative_pct,improvement_net,rank_cumulative,rank_this_week,rank_improvement',
     'order=student_id.asc,week.asc',
   ];
   if (options.term) filters.push(`term=eq.${encodeURIComponent(options.term)}`);
@@ -130,8 +150,10 @@ function demoRows() {
   /* Rank both weeks within the demo as the view would, so the movement column
    * has ups and downs to show. */
   for (const week of [1, 2]) {
-    const band = rows.filter((row) => row.week === week).sort((a, b) => b.cumulative_score - a.cumulative_score);
+    const band = rows.filter((row) => row.week === week)
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
     band.forEach((row, index) => {
+      row.rank_this_week = index + 1;
       row.rank_cumulative = index + 1;
       if (week === 2) row.rank_improvement = index + 1;
     });
@@ -145,18 +167,35 @@ function buildModel(rows, options) {
   const previousWeek = weeks.filter((candidate) => candidate < week).pop() ?? null;
 
   const at = (target) => rows.filter((row) => row.week === target);
-  const now = at(week).slice().sort((a, b) => a.rank_cumulative - b.rank_cumulative || a.name.localeCompare(b.name));
-  const before = new Map(at(previousWeek ?? -1).map((row) => [row.student_id, row.rank_cumulative]));
+
+  /* THIS WEEK'S winners, ranked on this week's mark — not on the cumulative
+   * total. The board is a weekly competition: a pupil is measured against the
+   * paper they have just sat, and the only comparison printed is where they
+   * stood last week. No score appears anywhere in the table. */
+  const now = at(week).slice().sort((a, b) => {
+    const rankA = a.rank_this_week ?? Infinity;
+    const rankB = b.rank_this_week ?? Infinity;
+    return rankA - rankB || b.score - a.score || a.name.localeCompare(b.name);
+  });
+  /* Last week's positions, by last week's own ranking. */
+  const before = new Map(
+    at(previousWeek ?? -1)
+      .slice()
+      .sort((a, b) => (a.rank_this_week ?? Infinity) - (b.rank_this_week ?? Infinity))
+      .map((row, index) => [row.student_id, row.rank_this_week ?? index + 1]),
+  );
 
   const podium = now.slice(0, 5).map((row, index) => {
+    const position = index + 1;
     const was = before.get(row.student_id);
-    const move = was === undefined ? 'new' : was === row.rank_cumulative ? 'same' : (was > row.rank_cumulative ? 'up' : 'down');
+    const move = was === undefined ? 'new' : was === position ? 'same' : (was > position ? 'up' : 'down');
     return {
-      position: index + 1,
+      position,
       name: row.name,
       className: row.class_name,
       move,
-      lastWeek: `${row.cumulative_score}/${row.cumulative_score && row.entries_sat * 10}`,
+      /* Where they were last week: a place, not a mark. */
+      lastWeek: was === undefined ? '\u2014' : String(was),
     };
   });
 
@@ -183,7 +222,7 @@ function buildModel(rows, options) {
       title: 'Vocabulary Leaderboard',
       thisWeek: 'Student',
       move: 'Move',
-      lastWeek: 'Total',
+      lastWeek: 'Last week',
       improved: `Most improved in ${term.toLowerCase()}`,
       improvedTag: 'Top 5',
       motto: 'Scientia Vincit Omnia',
@@ -245,7 +284,13 @@ async function main() {
   if (options.publishDir) {
     const dir = path.resolve(options.publishDir);
     fs.mkdirSync(path.join(dir, 'img'), { recursive: true });
-    fs.copyFileSync(HERO, path.join(dir, 'img', 'hero.png'));
+    /* Remove first: on Windows a copy over a file a browser still holds (or one
+     * left read-only by the previous run) fails with EPERM, not EEXIST. */
+    const heroTarget = path.join(dir, 'img', 'hero.png');
+    retry(() => {
+      if (fs.existsSync(heroTarget)) fs.rmSync(heroTarget, { force: true });
+      fs.copyFileSync(HERO, heroTarget);
+    });
     const heroUrl = `file:///${HERO.replace(/\\/g, '/').replace(/ /g, '%20')}`;
     const webHtml = printHtml.split(heroUrl).join('img/hero.png');
     if (webHtml.includes('file:///')) throw new Error('a local file:// URL survived into the web copy');
