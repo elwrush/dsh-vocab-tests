@@ -104,25 +104,39 @@ used.
 
 ## Publishing
 
-- **Source repository:** `https://github.com/elwrush/dsh-vocab-tests` (`main`).
-- **Slides repository:** the same repo's `gh-pages` branch.
-  `node scripts\publish-pages.js` copies each deck listed in `SLIDES/decks.json`
-  into the branch, rebuilds the landing page from that index, commits and pushes.
-- **The landing page indexes a deck as `VOCABULARY TEST <n> - <d Month yyyy>`,**
-  the label recorded in `SLIDES/decks.json`, not the folder name. A new week
-  appends one entry and re-runs the script. The index also carries the
-  leaderboard as its own card, served from `PDF/LEADERBOARD/`.
-- The deck URL is `https://elwrush.github.io/dsh-vocab-tests/<FOLDER>/`.
-- **A push is not a live page.** After the first deploy, confirm Pages is enabled
-  for the branch (Settings → Pages → `gh-pages`); the script reports the live
-  state it can read.
+- **Source repository:** `https://github.com/elwrush/dsh-vocab-tests` (`main`) —
+  the papers, scripts, migrations and docs. It is source only; **it does not
+  serve the slides.**
+- **The slides live in the shared index:** `elwrush/dsh-slides`, published as
+  `https://elwrush.github.io/dsh-slides/VOCABULARY-TEST-1/`. Every deck on this
+  machine is in that index — grammar, spelling, current affairs, reading — and a
+  second site for one subject is an index nobody looks at.
+- **How it is deployed:** the built deck is copied into the lesson-plan repo as
+  `PROJECTS/VOCABULARY/SLIDES/VOCABULARY-TEST-1`, then published from there:
+
+  ```
+  cd "C:\PROJECTS\DSH - LESSON PLANS"
+  node gh-pages-deployer\bin\git-pages.mjs deploy VOCABULARY-TEST-1 --source "PROJECTS\VOCABULARY\SLIDES\VOCABULARY-TEST-1"
+  ```
+
+  The deployer resolves `old-origin` = `elwrush/dsh-slides` when the deck sits
+  in that repo, and rebuilds that repo's landing page from its own git tree.
+- **The old `dsh-vocab-tests` Pages site is gone** — its `gh-pages` branch was
+  deleted, so `elwrush.github.io/dsh-vocab-tests/` 404s. `scripts/publish-pages.js`
+  and `SLIDES/decks.json` were removed with it; do not reintroduce a second index.
+- Once the deployer has run, the deck is index card #31 on that page, labelled
+  from its folder name (`VOCABULARY-TEST-1`).
 
 ## The leaderboard
 
-`node scripts\make-vocab-leaderboard.js --publish-dir PDF\LEADERBOARD` renders
-`vocab_entry_rankings` onto the current-affairs poster — the same renderer the
-spelling leaderboard uses, so the two look like one series.
+`node scripts\make-vocab-leaderboard.js` renders `vocab_entry_rankings` onto the
+current-affairs poster — the same renderer the spelling leaderboard uses, so the
+two look like one series. It writes **one A4 PDF and nothing else**.
 
+- **It is never published.** A leaderboard is a sheet on a classroom wall, not a
+  page on a website: a mark on a public URL is a different act from a mark on
+  paper. There is no `--publish-dir`, no HTML copy and no card in the slides
+  index; do not add one.
 - **Podium is this week's winners, not a cumulative table.** The five are
   ordered by `rank_this_week`, so a pupil is measured against the paper they
   have just sat. MOVE is the change of place since last week and the LAST WEEK
@@ -138,11 +152,6 @@ spelling leaderboard uses, so the two look like one series.
 - **`--demo`** renders the design from invented rows without touching the
   database, which is how the layout is reviewed before the first paper is marked.
   Its output belongs in `docs/design/`, never in `PDF/` with the real sheets.
-- The page is written twice from one render: the printable copy points the hero
-  at an absolute `file://` URL, and the web copy at `img/hero.png`, with the
-  image copied beside it. The script **fails** if a `file://` URL survives into
-  the web copy — that is the check that keeps a published page from losing its
-  hero.
 
 ## The printed sheet
 
@@ -260,9 +269,9 @@ Built and verified 2026-11-27: two papers (M2, M3) to the band mix, each
 independently proofread blind three times with the findings applied, the 26-slide deck
 (10-second clock, beeps on the last two seconds, no part of speech, full-bleed hero cover), four class
 answer-sheet booklets (M2-4A, M3-3A, M3-4A, M3-5A), and the Oxford band registry
-rebuilt from Oxford's PDFs. Published to `gh-pages` and indexed as
-`VOCABULARY TEST 1 - 27 November 2026`, with the leaderboard page beside it;
-both keys are registered in Supabase. The answer-letter draw was measured over
+rebuilt from Oxford's PDFs. The deck is published in the shared index as
+`https://elwrush.github.io/dsh-slides/VOCABULARY-TEST-1/`; the leaderboard is a
+printed A4 sheet only and is not on the web. Both keys are registered in Supabase. The answer-letter draw was measured over
 20,000 papers and corrected: it now draws which two letters take three slots
 (A 25.01 / B 25.01 / C 24.98 / D 25.00%).
 

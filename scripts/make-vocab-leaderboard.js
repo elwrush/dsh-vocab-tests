@@ -15,15 +15,16 @@
  * and the improvement band is the top five by `improvement_net` (which is null
  * until a student has sat two papers).
  *
- * Two files are written:
- *   PDF/<stem>.html   the printable copy — the hero is an absolute file:// URL
- *   PDF/<stem>.pdf    A4, one page
- * and, when --publish-dir is given, a web copy whose hero is relative:
- *   <publish-dir>/index.html + <publish-dir>/img/hero.png
+ * One artefact is written: PDF/<stem>.pdf, A4 and one page, printed for the wall.
+ *
+ * IT IS NOT PUBLISHED. A leaderboard is a wall sheet in a classroom, not a page
+ * on the web: a mark on a public URL is a different thing from a mark on paper,
+ * and the school's site is not the place to decide that. There is deliberately
+ * no --publish-dir, and no HTML copy is kept.
  *
  * Usage
  *   node make-vocab-leaderboard.js [--term "Term 2"] [--level M2] [--week 1]
- *                                  [--demo] [--publish-dir <dir>] [--env <file>]
+ *                                  [--demo] [--env <file>]
  *
  * --demo renders the design from invented rows and never touches the database,
  * so the layout can be reviewed before any paper is marked.
@@ -79,7 +80,7 @@ function longDate(iso) {
 
 function parseArgs(argv) {
   const options = {
-    term: null, level: null, week: null, demo: false, publishDir: null,
+    term: null, level: null, week: null, demo: false,
     testNo: 1, date: '2026-11-27', env: DEFAULT_ENV,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -95,7 +96,6 @@ function parseArgs(argv) {
       case '--week': options.week = Number(next()); break;
       case '--test-no': options.testNo = Number(next()); break;
       case '--date': options.date = next(); break;
-      case '--publish-dir': options.publishDir = next(); break;
       case '--demo': options.demo = true; break;
       case '--env': options.env = next(); break;
       default: throw new Error(`unknown option ${arg}`);
@@ -244,7 +244,7 @@ async function main() {
   const { renderPosterHtml } = await import(pathToFileURL(POSTER_LIB).href);
 
   const rows = options.demo ? demoRows() : await fetchRows(options);
-  if (!options.demo && rows.length === 0 && !options.publishDir) {
+  if (!options.demo && rows.length === 0) {
     console.log('  no marked papers yet; nothing to render (use --demo to see the layout)');
     return;
   }
@@ -280,30 +280,6 @@ async function main() {
     '-q', '-dNOSAFER', '-dNODISPLAY', '-c',
     `(${pdf.replace(/\\/g, '/')}) (r) file runpdfbegin pdfpagecount = quit`,
   ], { encoding: 'utf8' }).trim());
-
-  /* The web copy: same document, hero made relative so it travels with the page. */
-  if (options.publishDir) {
-    const dir = path.resolve(options.publishDir);
-    fs.mkdirSync(path.join(dir, 'img'), { recursive: true });
-    /* Remove first: on Windows a copy over a file a browser still holds (or one
-     * left read-only by the previous run) fails with EPERM, not EEXIST. */
-    const heroTarget = path.join(dir, 'img', 'hero.png');
-    /* If the pixels have not changed, do not touch the file at all. A browser
-     * tab holding the previous copy makes an overwrite fail with EPERM, and the
-     * hero is the same image every week — so the cheap check removes the whole
-     * class of failure. */
-    const digest = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-    if (!fs.existsSync(heroTarget) || digest(heroTarget) !== digest(HERO)) {
-      retry(() => {
-        if (fs.existsSync(heroTarget)) fs.rmSync(heroTarget, { force: true });
-        fs.copyFileSync(HERO, heroTarget);
-      });
-    }
-    const heroUrl = `file:///${HERO.replace(/\\/g, '/').replace(/ /g, '%20')}`;
-    const webHtml = printHtml.split(heroUrl).join('img/hero.png');
-    if (webHtml.includes('file:///')) throw new Error('a local file:// URL survived into the web copy');
-    fs.writeFileSync(path.join(dir, 'index.html'), webHtml, 'utf8');
-  }
 
   console.log(`  ${path.relative(ROOT, pdf)}  ${pages} page(s)`);
   console.log(`  podium: ${model.top.map((entry) => `${entry.name} (${entry.className})`).join(' \u00b7 ') || 'empty'}`);
